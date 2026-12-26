@@ -61,7 +61,7 @@ function add(text, who, sources = []) {
   for (const s of sources) {
     const note = document.createElement("span");
     note.className = "src";
-    note.textContent = s.title + (s.status === "official" ? " · official specification" : " · from testing practice, being confirmed");
+    note.textContent = s.title + (s.status === "official" ? " · official specification" : " · from a quality analyst's testing practice");
     box.append(note);
   }
   $("log").append(box);

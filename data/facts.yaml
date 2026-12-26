@@ -1,6 +1,6 @@
 # Every fact the assistant may use. One fact = one searchable chunk.
 # status: official   = in the Government of India specification, KMS 2026-27
-#         experience = from the quality analyst; still to be confirmed
+#         experience = from a working quality analyst, not a government document
 # holdout: true      = never used in training, so we can test on unseen facts
 - id: moisture_limit
   title: Moisture limit

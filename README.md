@@ -86,7 +86,7 @@ out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2
 
 ## Limits of this version
 
-- Facts marked experience are still to be confirmed (meter manual, co-workers).
+- Facts marked experience come from a working paddy quality analyst, not from a government document.
 - Training questions are written from the facts, so they are cleaner than real speech.
 - The test set was looked at while the search was improved. Real farmers' questions are the fair test.
 - English only. Odia is next.
