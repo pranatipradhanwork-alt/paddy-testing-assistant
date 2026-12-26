@@ -54,10 +54,17 @@ They were written for this project, not collected from farmers yet.
 | Search + rules, no fine-tuned model | 41 of 50 | 8 | 1 | 7 of 10 |
 | Trial model before training (Qwen2.5-0.5B-Instruct) | 5 of 50 | 39 | 6 | 3 of 10 |
 | Trial model after one pass of LoRA on a Mac | 36 of 50 | 7 | 7 | 9 of 10 |
+| Main model before training (Qwen2.5-1.5B-Instruct) | 0 of 50 | 13 | 37 | 10 of 10 |
+| Main model after QLoRA, 3 epochs on a T4 | 38 of 50 | 1 | 11 | 10 of 10 |
 
-The two model rows use an automatic score that is strict about wording, so it
-undercounts the untrained model. The trial model is small; the main run
-(Qwen2.5-1.5B with QLoRA on a T4) has not been done yet.
+The model rows use an automatic score that is strict about wording, so it
+undercounts the untrained models. Search alone gets a few more right (41), but
+the fine-tuned model gives far fewer wrong answers (1 instead of 8): when it is
+not sure, it sends the farmer to the officer.
+
+On facts that were kept out of training, the main model went from 1 to 12 right
+out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2
+(0.0095) and 0.0105 after epoch 3.
 
 | Search | Right fact first | In top 3 |
 |---|---|---|
