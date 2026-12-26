@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+models/
+*-checkpoints/
+.DS_Store
+data/farmer_questions.md
+reports/*.log
+*.zip

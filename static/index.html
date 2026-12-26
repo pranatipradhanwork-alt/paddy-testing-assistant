@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddy testing assistant</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2520;--muted:#5d6961;--line:#dde2dc;--accent:#1f6b45;--soft:#e7f1eb;--bad:#a8321f;--badsoft:#fbeae6;--warn:#7a5a00;--warnsoft:#fdf4da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:1040px;margin:auto}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}
+header p{margin:4px 0 0;color:var(--muted)}
+main{max-width:1040px;margin:auto;padding:12px 16px 32px;display:grid;gap:16px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#log{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{padding:10px 14px;border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{background:var(--accent);color:#fff;align-self:flex-end}.bot{background:var(--soft);align-self:flex-start}
+.src{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.row{display:flex;gap:8px}
+input,select,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);padding:8px 12px;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fc3a7;outline-offset:1px}
+.row input{flex:1;min-width:0}
+button{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer;font-weight:600}
+button:disabled{opacity:.6;cursor:default}
+button.plain{background:#fff;color:var(--accent);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+label.f{display:grid;grid-template-columns:1fr 104px;align-items:center;gap:8px;margin-bottom:8px}
+label small{color:var(--muted);display:block}
+#result{margin-top:12px;padding:12px;border-radius:8px;white-space:pre-wrap;display:none}
+.FAQ{background:var(--soft)}.non-FAQ,.error{background:var(--badsoft);color:var(--bad)}.incomplete{background:var(--warnsoft);color:var(--warn)}
+@media(max-width:760px){main{grid-template-columns:1fr}#log{height:46vh}}
+</style>
+</head>
+<body>
+<header><h1>Paddy testing assistant</h1><p>Explains how paddy is tested and checks a sample against the <span id="season">official</span> limits.</p></header>
+<main>
+<section>
+<h2>Ask a question</h2>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="row" id="chat"><input id="q" aria-label="Your question" placeholder="Ask, or type: moisture 18.2" maxlength="500" autocomplete="off" required><button>Send</button></form>
+</section>
+<section>
+<h2>Check a sample</h2>
+<form id="check">
+<label class="f"><span>Grade</span><select id="grade"><option>A</option><option>Common</option></select></label>
+<div id="fields"></div>
+<button style="width:100%">Check</button>
+</form>
+<div id="result" role="status"></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let thread = null;
+function add(text, who, sources = []) {
+  const box = document.createElement("div");
+  box.className = "msg " + who;
+  box.textContent = who === "bot" ? text.replace(/ (?=[2-9]\. [A-Z])/g, "\n") : text;  // numbered steps on their own lines
+  for (const s of sources) {
+    const note = document.createElement("span");
+    note.className = "src";
+    note.textContent = s.title + (s.status === "official" ? " · official specification" : " · from testing practice, being confirmed");
+    box.append(note);
+  }
+  $("log").append(box);
+  box.scrollIntoView({block: "nearest"});
+}
+function chips(list) {
+  $("chips").replaceChildren(...list.map(text => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "plain"; b.textContent = text;
+    b.onclick = () => send(text);
+    return b;
+  }));
+}
+const START = ["What is the moisture limit?", "One check failed. Is it non-FAQ?", "How do you test moisture?"];
+async function post(url, body) {
+  const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check what you typed.");
+  return data;
+}
+let busy = false;
+async function send(text) {
+  if (busy) return;
+  busy = true;
+  add(text, "me");
+  try {
+    const a = await post("/chat", {message: text, thread, grade: $("grade").value});
+    thread = a.thread;
+    add(a.reply, "bot", a.sources);
+    chips(a.waiting ? ["Yes", "No"] : START);
+  } catch (e) { add(e instanceof TypeError ? "No connection. Please try again." : e.message, "bot"); }
+  busy = false;
+}
+$("chat").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); if (t) { $("q").value = ""; send(t); } };
+$("grade").onchange = () => { const f = $("f-admixture"); f.closest("label").style.display = $("grade").value === "Common" ? "none" : ""; };
+$("check").onsubmit = async e => {
+  e.preventDefault();
+  const readings = {}, box = $("result");
+  for (const f of $("fields").querySelectorAll("input"))
+    if (f.value !== "" && !($("grade").value === "Common" && f.id === "f-admixture")) readings[f.id.slice(2)] = Number(f.value);
+  box.style.display = "block";
+  if (!Object.keys(readings).length) { box.className = "error"; box.textContent = "Enter at least one reading."; return; }
+  try { const r = await post("/check", {readings, grade: $("grade").value}); box.className = r.status; box.textContent = r.text; }
+  catch (err) { box.className = "error"; box.textContent = err.message; }
+};
+fetch("/limits").then(r => r.json()).then(d => {
+  $("season").textContent = d.season;
+  for (const l of d.limits) {
+    const label = document.createElement("label"), name = document.createElement("span"), small = document.createElement("small"), input = document.createElement("input");
+    label.className = "f"; name.textContent = l.label; small.textContent = "limit " + l.limit + "%"; name.append(small);
+    Object.assign(input, {id: "f-" + l.id, type: "number", min: 0, max: 100, step: "any", inputMode: "decimal", placeholder: "%"});
+    label.append(name, input); $("fields").append(label);
+  }
+});
+chips(START);
+add("Ask me how paddy is tested, or type your readings, for example: moisture 18.2, organic 0.8", "bot");
+</script>
+</body>
+</html>

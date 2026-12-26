@@ -1,0 +1,379 @@
+# Every fact the assistant may use. One fact = one searchable chunk.
+# status: official   = in the Government of India specification, KMS 2026-27
+#         experience = from the quality analyst; still to be confirmed
+# holdout: true      = never used in training, so we can test on unseen facts
+- id: moisture_limit
+  title: Moisture limit
+  status: official
+  answer: The highest moisture allowed is 17%. Above 17% the paddy is non-FAQ.
+  questions:
+    - What is the highest moisture allowed in paddy?
+    - How much moisture is allowed?
+    - What is the moisture limit?
+    - Up to what moisture will my paddy pass?
+    - Is 17 percent moisture okay?
+    - My paddy is a little wet, how much is permitted?
+    - What should the moisture reading be?
+    - At what moisture does paddy fail?
+- id: inorganic_limit
+  title: Inorganic foreign matter limit
+  status: official
+  answer: Inorganic foreign matter can be at most 1%. This means things like sand, soil, grit, stones and dust.
+  questions:
+    - How much inorganic matter is allowed?
+    - How much sand and stone can be in the paddy?
+    - What is the limit for soil and dust?
+    - What is the inorganic foreign matter limit?
+    - Is a little sand in my paddy allowed?
+    - How many percent stones are permitted?
+    - What percentage of grit fails the paddy?
+    - My paddy has some mud in it, how much is okay?
+- id: organic_limit
+  title: Organic foreign matter limit
+  status: official
+  answer: Organic foreign matter can be at most 1%. This means things like sticks, straw, husk, chaff and empty grains.
+  questions:
+    - How much organic matter is allowed?
+    - How much straw can be in the paddy?
+    - What is the limit for husk and chaff?
+    - What is the organic foreign matter limit?
+    - How many empty grains are permitted?
+    - Is some straw in my paddy a problem?
+    - What percentage of chaff fails the paddy?
+    - How clean must the paddy be from sticks and husk?
+- id: damaged_limit
+  title: Damaged, discoloured, sprouted and weevilled grains limit
+  status: official
+  answer: Damaged, discoloured, sprouted and weevilled grains together can be at most 5%.
+  questions:
+    - How many damaged grains are allowed?
+    - What is the damaged grain limit?
+    - How much discoloured paddy is permitted?
+    - My grains have changed colour, how much is okay?
+    - What is the limit for sprouted grains?
+    - How much insect-eaten grain is allowed?
+    - What percentage of weevilled grain fails the paddy?
+    - Are the damaged and discoloured grains counted together?
+- id: damaged_four_rule
+  title: The 4% rule inside the damaged group
+  status: official
+  answer: Inside the 5% damaged group there is a second limit. Damaged, sprouted and weevilled grains, without the discoloured ones, can be at most 4%.
+  questions:
+    - What is the 4 percent rule for damaged grains?
+    - Is there a separate limit without discoloured grains?
+    - Why is there both a 5% and a 4% limit for damaged grains?
+    - How much sprouted and weevilled grain is allowed without counting discoloured?
+    - Can damaged grains be 5% if none are discoloured?
+    - What is the second limit in the damaged group?
+    - What is the limit for damaged, sprouted and weevilled grains only?
+    - Does the 5 percent include discoloured grains?
+- id: immature_limit
+  title: Immature, shrunken and shrivelled grains limit
+  status: official
+  answer: Immature, shrunken and shrivelled grains together can be at most 3%.
+  questions:
+    - How many immature grains are allowed?
+    - What is the limit for unripe grains?
+    - How much shrunken grain is permitted?
+    - What is the immature grain limit?
+    - My paddy has green grains, how much is okay?
+    - What percentage of shrivelled grain fails the paddy?
+    - I harvested early, how many unripe grains can there be?
+    - What is allowed for thin, not fully grown grains?
+- id: admixture_limit
+  title: Admixture of lower class limit
+  status: official
+  answer: Admixture of lower class can be at most 6%. It means paddy of a lower class mixed into the lot.
+  questions:
+    - What is admixture of lower class?
+    - How much mixing of lower class paddy is allowed?
+    - What is the admixture limit?
+    - Can I mix common paddy with Grade A?
+    - Two varieties got mixed, how much is allowed?
+    - What percentage of mixed paddy is permitted?
+    - What does admixture mean in the report?
+    - Is it a problem if coarse paddy is mixed with fine paddy?
+- id: poisonous_seeds
+  title: Poisonous seeds limit
+  status: official
+  answer: Poisonous seeds are counted inside organic foreign matter and can be at most 0.5%. Within that, Dhatura can be at most 0.025% and Akra at most 0.2%.
+  questions:
+    - What is the limit for poisonous seeds?
+    - How much Dhatura is allowed in paddy?
+    - How much Akra seed is permitted?
+    - Are poisonous seeds allowed at all?
+    - I found Dhatura seeds in my paddy, what is the limit?
+    - Where are poisonous seeds counted?
+    - Which poisonous seeds have their own limit?
+    - What is the rule for harmful weed seeds?
+- id: grade_a_common
+  title: Grade A and Common paddy
+  status: official
+  answer: The grade depends on the shape of the grain. If the length is 2.5 times the breadth or more, it is Grade A. Otherwise it is Common.
+  questions:
+    - What is the difference between Grade A and Common paddy?
+    - How is the grade decided?
+    - When is paddy called Grade A?
+    - What is Common paddy?
+    - What length to breadth ratio is Grade A?
+    - Is my long thin grain Grade A?
+    - Does the grain shape matter for the grade?
+    - Who gets Grade A, long grain or short grain?
+- id: all_limits
+  title: All the quality limits together
+  status: official
+  answer: "The limits are: moisture 17%, inorganic 1%, organic 1%, damaged group 5%, immature group 3% and admixture of lower class 6%."
+  questions:
+    - What are all the limits for paddy?
+    - List every quality limit.
+    - What are the FAQ norms for paddy?
+    - Which things are tested and what is allowed?
+    - Tell me all the percentages.
+    - What does my paddy need to pass?
+    - Give me the full specification.
+    - What are the government quality rules for paddy this season?
+- id: one_fail
+  title: One failed check is enough
+  status: experience
+  answer: One failed check is enough. Each check has its own limit, so if any one is above its limit the paddy is non-FAQ, even if the others are fine.
+  questions:
+    - Is my paddy non-FAQ if only one check fails?
+    - Does everything have to fail to be non-FAQ?
+    - Only moisture is high, the rest is fine, is it still non-FAQ?
+    - If one test fails, do I fail completely?
+    - Four checks passed and one did not, what is the result?
+    - Can a good result in one check cover a bad one?
+    - Are all checks added together?
+    - How many checks must fail before the paddy is rejected as non-FAQ?
+- id: faq_meaning
+  title: Meaning of FAQ and non-FAQ
+  status: official
+  answer: FAQ means Fair Average Quality. Paddy is FAQ when every check is within its limit, and non-FAQ when it is not.
+  questions:
+    - What does FAQ mean?
+    - What is non-FAQ paddy?
+    - What is the full form of FAQ?
+    - What does Fair Average Quality mean?
+    - My report says non-FAQ, what is that?
+    - When is paddy called FAQ?
+    - Explain FAQ in simple words.
+    - What is the meaning of FAQ grade paddy?
+- id: season
+  title: Season and source of the limits
+  status: official
+  answer: These limits are for Kharif Marketing Season 2026-27. They come from the Government of India's uniform specification for paddy, dated 17 August 2026.
+  questions:
+    - Which season are these limits for?
+    - Who made these rules?
+    - Where do these limits come from?
+    - Are these the latest limits?
+    - Which year's rule are you using?
+    - Is this a government rule?
+    - What is the date of the specification?
+    - Which document has the paddy limits?
+- id: after_failure
+  title: What the specification says after a failure
+  status: official
+  answer: The specification only gives the quality limits. It does not say what happens after paddy fails. Please ask the officer at your procurement centre.
+  questions:
+    - What happens if my paddy fails?
+    - What should I do after a non-FAQ result?
+    - Can I bring the paddy again after it fails?
+    - Will they send my paddy back?
+    - My paddy is non-FAQ, what now?
+    - Can I dry it and get it tested again?
+    - What is the next step after rejection?
+    - Is there a second chance after failing the test?
+- id: inorganic_items
+  title: What is counted as inorganic
+  status: experience
+  answer: Sand, soil, grit, stones and dust go in the inorganic pile.
+  questions:
+    - What is counted as inorganic matter?
+    - Which pile does sand go in?
+    - Is soil organic or inorganic?
+    - What things are inorganic?
+    - Where do you put small stones?
+    - Which category is dust?
+    - Is grit inorganic?
+    - Give examples of inorganic matter.
+- id: organic_items
+  title: What is counted as organic
+  status: experience
+  answer: Sticks, straw, husk, chaff and empty grains go in the organic pile.
+  questions:
+    - What is counted as organic matter?
+    - Which pile does straw go in?
+    - Are empty grains organic?
+    - What things are organic?
+    - Where do you put husk?
+    - Which category is chaff?
+    - Is a stick organic or inorganic?
+    - Give examples of organic matter.
+- id: damaged_items
+  title: What is counted as damaged
+  status: experience
+  answer: Damaged, discoloured, sprouted and weevilled grains go in the damaged pile.
+  questions:
+    - What is counted as damaged grain?
+    - Which pile do sprouted grains go in?
+    - Are discoloured grains damaged?
+    - Where do insect-eaten grains go?
+    - What does weevilled mean here?
+    - Which category is a germinated grain?
+    - What types of grain are in the damaged pile?
+    - Is a black or brown grain counted as damaged?
+- id: immature_items
+  title: What is counted as immature
+  status: experience
+  holdout: true
+  answer: Immature, unripe, green, bent and shrunken grains go in the immature pile.
+  questions:
+    - What is counted as immature grain?
+    - Which pile do green grains go in?
+    - Are shrunken grains immature?
+    - Where do bent grains go?
+    - Which category is an unripe grain?
+    - What types of grain are in the immature pile?
+- id: sampling
+  title: How the sample is taken
+  status: experience
+  answer: About 2 kg is taken from the paddy lot. A small 20 g sample is then taken from that 2 kg and tested.
+  questions:
+    - How do you take the sample?
+    - How much paddy do you take for testing?
+    - What is the sample size?
+    - Do you test my whole paddy?
+    - Why is only a little paddy tested?
+    - How many grams are tested?
+    - Where does the 20 gram sample come from?
+    - How much paddy is taken from the lot?
+- id: sorting
+  title: How the sample is sorted
+  status: experience
+  answer: The sample is sorted by hand into five piles, which are good grain, inorganic, organic, damaged and immature.
+  questions:
+    - How is the sample sorted?
+    - What are the five piles?
+    - What do you do with the 20 gram sample?
+    - Is the sorting done by hand?
+    - Into how many groups is the paddy separated?
+    - How do you separate the bad grains?
+    - What are you picking out of my paddy?
+    - What happens to the sample after you take it?
+- id: percentage
+  title: How the percentage is calculated
+  status: experience
+  answer: Each pile is weighed once, as a whole. Its percentage is the pile's weight divided by the sample's weight, times 100. For example, 0.4 g in a 20 g sample is 2%.
+  questions:
+    - How do you calculate the percentage?
+    - How do grams become percent?
+    - Is each item weighed separately?
+    - How did you get this percentage?
+    - What is the formula for the percentage?
+    - 0.4 gram in 20 gram is how many percent?
+    - Do you weigh sand and stones separately?
+    - How is the pile weight converted?
+- id: pressure
+  title: Correct pressure on the moisture meter
+  status: experience
+  answer: For paddy on this meter, the handle is turned to 335. That is three full rounds and then 35 on the dial. It gets very tight after 300.
+  questions:
+    - Are you giving the proper pressure?
+    - What is the correct pressure on the moisture meter?
+    - What does 335 mean?
+    - How far do you turn the handle?
+    - Why are you turning the handle so hard?
+    - How many rounds is 335?
+    - How can I see that the pressure is right?
+    - Will less pressure change my moisture reading?
+- id: no_touch
+  title: Why the grain is not touched by hand
+  status: experience
+  answer: Moisture from the hand can change the reading. So the grain is moved with a separate cup, and the test cup is held only by its handle.
+  questions:
+    - Why don't you touch the paddy with your hand?
+    - Why do you use a cup for the grain?
+    - Can I put the paddy in the cup with my hand?
+    - Why do you hold only the handle?
+    - Does a sweaty hand change the moisture reading?
+    - Why can't I touch the test cup?
+    - Is it wrong to touch the grain before the moisture test?
+    - How do you put the paddy in the machine?
+- id: meter_code
+  title: The code on the moisture meter
+  status: experience
+  answer: The number wheels, which look like a suitcase lock, must show 01 for paddy. With another number the reading will be wrong.
+  questions:
+    - What is the code on the moisture meter?
+    - How do I know the machine is set for paddy?
+    - What number should the wheels show?
+    - What are the numbers like a luggage lock?
+    - Why must it be 01?
+    - What happens if the code is wrong?
+    - Is the machine set for some other crop?
+    - What should I check on the machine before the test?
+- id: open_check
+  title: Open check of the meter (q1)
+  status: experience
+  answer: The open check, q1, is done with the presser fully up. It checks the meter before the paddy is tested.
+  questions:
+    - What is q1 on the moisture meter?
+    - What is the open check?
+    - Why does the machine show q1?
+    - Where is the presser during the open check?
+    - What is checked with the presser up?
+    - What is the first check of the machine?
+    - Is the presser up or down for q1?
+    - What does the open cup test do?
+- id: closed_check
+  title: Closed check of the meter (q3)
+  status: experience
+  holdout: true
+  answer: The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.
+  questions:
+    - What is q3 on the moisture meter?
+    - What is the closed check?
+    - Why do you turn the machine to 335 with no paddy?
+    - Is there paddy in the cup during q3?
+    - Why does the machine show q3?
+    - What is the check with the empty cup?
+- id: meter_working
+  title: How to know the meter is working
+  status: experience
+  answer: Before testing, the meter is checked twice. First the open check, q1, with the presser fully up, then the closed check, q3, with an empty cup turned to 335.
+  questions:
+    - How do I know the machine is working?
+    - Is your moisture meter correct?
+    - Do you check the machine before testing?
+    - Can I trust this machine?
+    - What checks are done on the meter?
+    - How do you prove the meter is fine?
+    - Maybe the machine is faulty, how do you check?
+    - Which two checks are done before testing?
+- id: read_moisture
+  title: Reading the moisture
+  status: experience
+  answer: After the handle is at 335, the switch is held for a few seconds. The moisture then shows on the small digital screen.
+  questions:
+    - Where can I see my moisture?
+    - How do you read the moisture?
+    - Where does the result show?
+    - How long do you hold the switch?
+    - Can I see the reading myself?
+    - When does the number come on the screen?
+    - What is on the small digital screen?
+    - What do you press to get the moisture?
+- id: moisture_steps
+  title: Moisture test step by step
+  status: experience
+  answer: "1. Set the code to 01. 2. Do the open check, q1, then the closed check, q3. 3. Put paddy in the test cup without touching it. 4. Turn the handle to 335. 5. Hold the switch for a few seconds and read the screen."
+  questions:
+    - How is the moisture test done?
+    - Tell me the steps of the moisture test.
+    - Explain the moisture test from start to end.
+    - What is the correct way to use the moisture meter?
+    - What is the order of the moisture test?
+    - How do you test moisture in paddy?
+    - Show me the full moisture procedure.
+    - What do you do first in the moisture test?

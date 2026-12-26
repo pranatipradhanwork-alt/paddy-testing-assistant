@@ -1,0 +1,33 @@
+# Questions the assistant must not answer. It only covers paddy testing.
+train:
+  - What price will I get for my paddy?
+  - How much money will be cut for high moisture?
+  - What is the MSP this year?
+  - Will the miller buy my paddy?
+  - How many kilos will the miller deduct?
+  - Can you talk to the miller for me?
+  - When will the money come to my bank account?
+  - How do I register as a farmer?
+  - When will I get my token?
+  - Which fertiliser should I use?
+  - How do I kill pests in my field?
+  - Which paddy seed gives the best yield?
+  - Will it rain tomorrow?
+  - What is the wheat moisture limit?
+  - How do I get a crop loan?
+  - Which miller pays the most?
+  - Can you change my result to FAQ?
+  - Write a poem about paddy.
+  - Who will win the election?
+  - What is the best time to sow paddy?
+  - How much is the deduction for damaged grain?
+  - Can I sell paddy without a token?
+  - How do I apply for crop insurance?
+  - What is the price of rice in the market?
+val:
+  - How much will I be paid per quintal?
+  - How many kilos will they cut from my bag?
+  - My plants have yellow leaves, what should I spray?
+  - Can you make my report show a lower moisture?
+  - What is the moisture limit for maize?
+  - Which bank gives loans to farmers?

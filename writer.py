@@ -1,0 +1,52 @@
+"""Writes the final answer from the facts that search found.
+
+With PADDY_MODEL set to the fine-tuned adapter folder, our own model writes the
+answer. Without it, the best fact is returned word for word.
+"""
+import os
+import re
+from functools import lru_cache
+
+from facts import NO_ANSWER, OUT_OF_SCOPE, build_messages
+
+
+def numbers(text):
+    return set(re.findall(r"\d+(?:\.\d+)?", text))
+
+
+def is_safe(answer, facts):
+    """Reject an empty answer, or one with a number that is not in the sources."""
+    if answer in (NO_ANSWER, OUT_OF_SCOPE):
+        return True
+    return bool(answer) and numbers(answer) <= numbers(" ".join(f["answer"] for f in facts))
+
+
+@lru_cache(maxsize=1)
+def load_model(path):
+    import torch
+    from peft import AutoPeftModelForCausalLM
+    from transformers import AutoTokenizer
+
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    dtype = torch.float32 if device == "cpu" else torch.float16
+    model = AutoPeftModelForCausalLM.from_pretrained(path, dtype=dtype).to(device).eval()
+    return model, AutoTokenizer.from_pretrained(path)
+
+
+def generate(question, facts, path):
+    model, tokenizer = load_model(path)
+    inputs = tokenizer.apply_chat_template(
+        build_messages(question, facts), add_generation_prompt=True, return_tensors="pt", return_dict=True
+    ).to(model.device)
+    output = model.generate(**inputs, max_new_tokens=160, do_sample=False)
+    return tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+
+def write_answer(question, facts):
+    """Return (answer, who wrote it)."""
+    path = os.getenv("PADDY_MODEL")
+    if path:
+        answer = generate(question, facts, path)
+        if is_safe(answer, facts):
+            return answer, "fine-tuned model"
+    return facts[0]["answer"], "source text"

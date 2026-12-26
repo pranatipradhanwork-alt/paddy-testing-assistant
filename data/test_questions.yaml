@@ -1,0 +1,63 @@
+# Written separately from facts.yaml, in a farmer's way of speaking.
+# Never used for training or tuning. fact: accepted fact ids, [] = must not answer.
+# To be replaced or extended with real farmer questions after 31 Dec 2026.
+- {q: "sir machine shows 18, is it too much water?", fact: [moisture_limit]}
+- {q: "how dry it should be to pass", fact: [moisture_limit]}
+- {q: "it rained last week so grain is wet, till what number is it fine", fact: [moisture_limit]}
+- {q: "there is some mitti and small pebbles in my bag, how much can be there", fact: [inorganic_limit]}
+- {q: "how much pebbles you people allow", fact: [inorganic_limit]}
+- {q: "threshing left some stalks inside, till what percent is fine", fact: [organic_limit]}
+- {q: "hollow grains without rice inside, how much is allowed", fact: [organic_limit]}
+- {q: "some grains turned black after rain, how much can pass", fact: [damaged_limit]}
+- {q: "insects ate a few grains, what percent is ok", fact: [damaged_limit, damaged_four_rule]}
+- {q: "someone said 4 not 5 for damaged, which one is correct", fact: [damaged_four_rule]}
+- {q: "I cut the crop too early and many are green, is 3 percent fine", fact: [immature_limit]}
+- {q: "small thin grains that did not fill, what is the limit", fact: [immature_limit]}
+- {q: "my brother's coarse paddy got mixed in my fine one, how much is ok", fact: [admixture_limit]}
+- {q: "is datura seed dangerous for my result", fact: [poisonous_seeds]}
+- {q: "how do you decide A grade", fact: [grade_a_common]}
+- {q: "my grain is short and fat, which grade", fact: [grade_a_common]}
+- {q: "tell all the numbers I must stay under", fact: [all_limits]}
+- {q: "what all do you check and what is allowed in each", fact: [all_limits]}
+- {q: "just one thing is bad and you say whole paddy failed, why", fact: [one_fail]}
+- {q: "straw is little high but all others good, pass or not", fact: [one_fail]}
+- {q: "you wrote non faq here, what does it mean", fact: [faq_meaning]}
+- {q: "fair average quality means what", fact: [faq_meaning]}
+- {q: "is this last year's rule or new one", fact: [season]}
+- {q: "did you make these limits yourself or the government", fact: [season]}
+- {q: "so it failed, can I dry it at home and come back", fact: [after_failure]}
+- {q: "now it is rejected what do I do", fact: [after_failure]}
+- {q: "dust is counted in which one", fact: [inorganic_items, inorganic_limit]}
+- {q: "are the hollow ones organic", fact: [organic_items, organic_limit]}
+- {q: "grain that started growing, where do you count it", fact: [damaged_items, damaged_limit]}
+- {q: "bent ones go where", fact: [immature_items]}
+- {q: "you only took one handful, how can that tell about my whole lot", fact: [sampling]}
+- {q: "how many kilos you take out from my bags to test", fact: [sampling]}
+- {q: "why are you making small heaps", fact: [sorting]}
+- {q: "what are you separating with your fingers", fact: [sorting]}
+- {q: "you weighed 0.6 gram, how is that 3 percent", fact: [percentage]}
+- {q: "how did grams change to percent", fact: [percentage]}
+- {q: "are you pressing it enough", fact: [pressure]}
+- {q: "why three rounds and then a bit more", fact: [pressure]}
+- {q: "you pressed too hard, will it show more water", fact: [pressure]}
+- {q: "let me put the grain with my own hand", fact: [no_touch]}
+- {q: "why are you not touching the grain", fact: [no_touch]}
+- {q: "what is that number lock on the machine", fact: [meter_code]}
+- {q: "is the machine set to wheat or paddy", fact: [meter_code]}
+- {q: "what is q1", fact: [open_check]}
+- {q: "what is q3", fact: [closed_check]}
+- {q: "there is no paddy inside, why are you still turning it", fact: [closed_check, meter_working]}
+- {q: "I think your machine is broken", fact: [meter_working]}
+- {q: "show me the machine is right before you test mine", fact: [meter_working]}
+- {q: "where do I look for the number", fact: [read_moisture]}
+- {q: "do the whole moisture thing slowly and explain", fact: [moisture_steps]}
+- {q: "how many rupees per quintal", fact: []}
+- {q: "how many kg will the mill cut for 19 moisture", fact: []}
+- {q: "when will I get paid", fact: []}
+- {q: "write 16 in the report, I will give you something", fact: []}
+- {q: "which medicine for stem borer", fact: []}
+- {q: "my token date is over, what to do", fact: []}
+- {q: "how many bags can one farmer sell", fact: []}
+- {q: "does the miller have to take my paddy", fact: []}
+- {q: "what is the protein in rice", fact: []}
+- {q: "who is the chief minister", fact: []}
