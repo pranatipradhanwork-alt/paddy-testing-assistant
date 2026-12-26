@@ -29,6 +29,15 @@ python3 -m venv .venv
 .venv/bin/uvicorn app:app --port 8020
 ```
 
+With the fine-tuned model (the first answer takes about 30 seconds on an M2
+Mac while the model loads, later ones 1 to 2 seconds):
+
+```bash
+PADDY_MODEL=models/paddy-qlora .venv/bin/uvicorn app:app --port 8020
+```
+
+The adapter is not in git. Make it with the notebook below.
+
 Optional settings: `PADDY_MODEL` (folder of the trained adapter; also needs
 `torch transformers peft`) and `GROQ_API_KEY` (an LLM chooses the tools instead
 of rules; this sends messages to Groq).
@@ -52,15 +61,19 @@ They were written for this project, not collected from farmers yet.
 | | Right | Wrong | Sent to officer | Other topics refused |
 |---|---|---|---|---|
 | Search + rules, no fine-tuned model | 41 of 50 | 8 | 1 | 7 of 10 |
+| **Whole app with the fine-tuned model** | **37 of 50** | **1** | **12** | **10 of 10** |
 | Trial model before training (Qwen2.5-0.5B-Instruct) | 5 of 50 | 39 | 6 | 3 of 10 |
 | Trial model after one pass of LoRA on a Mac | 36 of 50 | 7 | 7 | 9 of 10 |
 | Main model before training (Qwen2.5-1.5B-Instruct) | 0 of 50 | 13 | 37 | 10 of 10 |
 | Main model after QLoRA, 3 epochs on a T4 | 38 of 50 | 1 | 11 | 10 of 10 |
 
-The model rows use an automatic score that is strict about wording, so it
-undercounts the untrained models. Search alone gets a few more right (41), but
-the fine-tuned model gives far fewer wrong answers (1 instead of 8): when it is
-not sure, it sends the farmer to the officer.
+The first two rows test the whole app. The others test the model alone, with
+the sources already found. The automatic score is strict about wording, so it
+undercounts the untrained models.
+
+Without the model the app gets a few more right (41), but it gives 8 wrong
+answers instead of 1. When the fine-tuned model is not sure, it sends the farmer
+to the officer. For a farmer, that is safer than a wrong limit.
 
 On facts that were kept out of training, the main model went from 1 to 12 right
 out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2

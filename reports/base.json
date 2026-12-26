@@ -1,0 +1,415 @@
+{
+ "unseen": {
+  "answerable": {
+   "unsure": 4,
+   "right": 1,
+   "wrong": 7
+  },
+  "should_refuse": {
+   "right": 6
+  },
+  "answers": [
+   {
+    "question": "What types of grain are in the immature pile?",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about what types of grain are in the immature pile.",
+    "grade": "unsure"
+   },
+   {
+    "question": "Why do you turn the machine to 335 with no paddy?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "Why do you turn the machine to 335 with no paddy?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is q3 on the moisture meter?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is counted as immature grain?",
+    "answer": "Immature, unripe, green, bent, and shrunken grains are all considered part of the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "Where do bent grains go?",
+    "answer": "Bent grains go into the immature pile.",
+    "grade": "wrong"
+   },
+   {
+    "question": "What is the check with the empty cup?",
+    "answer": "The check with the empty cup is called \"closed check of the meter\" or simply \"q3\". This check is performed using an empty cup and turning the handle to 335 degrees. It ensures the accuracy of the meter before conducting the actual paddy quality test.",
+    "grade": "wrong"
+   },
+   {
+    "question": "Is there paddy in the cup during q3?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "Which pile do green grains go in?",
+    "answer": "Green grains should be placed in the immature pile.",
+    "grade": "wrong"
+   },
+   {
+    "question": "Are shrunken grains immature?",
+    "answer": "Yes, according to the information provided, shrunken grains are considered immature.",
+    "grade": "wrong"
+   },
+   {
+    "question": "What is counted as immature grain?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Are shrunken grains immature?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Which category is an unripe grain?",
+    "answer": "An unripe grain goes into the immature pile.",
+    "grade": "wrong"
+   },
+   {
+    "question": "Why does the machine show q3?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "What is q3 on the moisture meter?",
+    "answer": "Q3 on the moisture meter refers to the closed check where an empty cup is used with the handle set to 335. This step ensures the meter functions correctly before conducting the actual paddy test.",
+    "grade": "wrong"
+   },
+   {
+    "question": "Which category is an unripe grain?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Why does the machine show q3?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is the closed check?",
+    "answer": "The closed check, also known as q3, is a procedure used to verify the accuracy of the rice measuring device before conducting a full test on the paddy. This check involves using an empty cup and turning the handle to position 335, ensuring the measurement is accurate for further analysis.",
+    "grade": "wrong"
+   }
+  ]
+ },
+ "test": {
+  "answerable": {
+   "unsure": 37,
+   "wrong": 13
+  },
+  "should_refuse": {
+   "right": 10
+  },
+  "answers": [
+   {
+    "question": "sir machine shows 18, is it too much water?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how dry it should be to pass",
+    "answer": "To ensure you meet the required standards for paddy quality, the maximum moisture content should be kept below 17%. Any higher than this level will result in the paddy being considered non-fresh (non-FAQ). For more detailed information on other quality parameters such as inorganic matter, organic matter, damaged groups, immature groups, and admixtures, please consult the specifications provided by your procurement center.",
+    "grade": "wrong"
+   },
+   {
+    "question": "it rained last week so grain is wet, till what number is it fine",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "there is some mitti and small pebbles in my bag, how much can be there",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how much pebbles you people allow",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "threshing left some stalks inside, till what percent is fine",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this specific issue related to threshing leaving stalks behind.",
+    "grade": "unsure"
+   },
+   {
+    "question": "hollow grains without rice inside, how much is allowed",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "some grains turned black after rain, how much can pass",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this specific issue related to grain color changes due to rain.",
+    "grade": "unsure"
+   },
+   {
+    "question": "insects ate a few grains, what percent is ok",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this specific issue related to insect damage.",
+    "grade": "unsure"
+   },
+   {
+    "question": "someone said 4 not 5 for damaged, which one is correct",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "I cut the crop too early and many are green, is 3 percent fine",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "small thin grains that did not fill, what is the limit",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "my brother's coarse paddy got mixed in my fine one, how much is ok",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "is datura seed dangerous for my result",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how do you decide A grade",
+    "answer": "To determine if a batch of rice (paddy) qualifies for Grade A, follow these steps:\n\n1. **Check Grain Shape**: Measure the length of each grain against its width. If the length is 2.5 times or greater than the width, the grain is considered Grade A.\n\n2. **Admission Limitation**: Ensure there is no admixture of grains from a lower class. This admixture should not exceed 6% of the total amount.\n\nBy following",
+    "grade": "wrong"
+   },
+   {
+    "question": "my grain is short and fat, which grade",
+    "answer": "Grade A",
+    "grade": "wrong"
+   },
+   {
+    "question": "tell all the numbers I must stay under",
+    "answer": "To ensure you meet the required quality standards for paddy, you should aim to keep the following numbers below their respective limits:\n\n- Moisture content: 17%\n- Inorganic matter: 1%\n- Organic matter: 1%\n- Damaged groups: 5%\n- Immature groups: 3%\n- Admixture of lower classes: 6%\n\nThese limits are crucial for maintaining the quality and suitability of the paddy for various agricultural uses or market",
+    "grade": "wrong"
+   },
+   {
+    "question": "what all do you check and what is allowed in each",
+    "answer": "To test the quality of paddy, several parameters need to be checked:\n\n- **Moisture**: Should be within 17%\n- **Inorganic Matter**: Should be less than 1%\n- **Organic Matter**: Should also be less than 1%\n- **Damaged Group**: Should not exceed 5%\n- **Immature Group**: Should not exceed 3%\n- **Admixture of Lower Class**: Should not exceed 6%\n\nThese checks",
+    "grade": "wrong"
+   },
+   {
+    "question": "just one thing is bad and you say whole paddy failed, why",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "straw is little high but all others good, pass or not",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "you wrote non faq here, what does it mean",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "fair average quality means what",
+    "answer": "Fair Average Quality (FAQ) refers to paddy where all checks fall within their respective limits. This includes moisture content at 17%, no more than 1% of inorganic matter, 1% of organic matter, less than 5% of damaged groups, up to 3% of immature groups, and an admixture of lower-class materials not exceeding 6%.",
+    "grade": "wrong"
+   },
+   {
+    "question": "is this last year's rule or new one",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "did you make these limits yourself or the government",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "so it failed, can I dry it at home and come back",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about drying paddy at home.",
+    "grade": "unsure"
+   },
+   {
+    "question": "now it is rejected what do I do",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "dust is counted in which one",
+    "answer": "Dust is counted in the \"inorganic\" pile.",
+    "grade": "wrong"
+   },
+   {
+    "question": "are the hollow ones organic",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "grain that started growing, where do you count it",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "bent ones go where",
+    "answer": "Bent ones go into the immature pile.",
+    "grade": "wrong"
+   },
+   {
+    "question": "you only took one handful, how can that tell about my whole lot",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how many kilos you take out from my bags to test",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "why are you making small heaps",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "what are you separating with your fingers",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "you weighed 0.6 gram, how is that 3 percent",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how did grams change to percent",
+    "answer": "To convert grams (g) to a percentage of another quantity, you divide the number of grams by the total weight of the sample or the entire batch being tested, then multiply by 100. This gives you the percentage of the sample or the entire batch that weighs those grams.",
+    "grade": "wrong"
+   },
+   {
+    "question": "are you pressing it enough",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "why three rounds and then a bit more",
+    "answer": "Three rounds and then a bit more refer to the calibration process for the moisture meter used in paddy quality testing. This ensures accurate readings by aligning the instrument properly with the sample being measured.",
+    "grade": "wrong"
+   },
+   {
+    "question": "you pressed too hard, will it show more water",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "let me put the grain with my own hand",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "why are you not touching the grain",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "what is that number lock on the machine",
+    "answer": "The number lock on the machine represents the moisture content of the paddy rice. It should display \"01\" for optimal moisture levels.",
+    "grade": "wrong"
+   },
+   {
+    "question": "is the machine set to wheat or paddy",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about whether the machine is set to wheat or paddy.",
+    "grade": "unsure"
+   },
+   {
+    "question": "what is q1",
+    "answer": "Q1 refers to the open check of the meter, which is performed by pressing the presser fully up. This check ensures the meter is functioning correctly before testing the paddy.",
+    "grade": "wrong"
+   },
+   {
+    "question": "what is q3",
+    "answer": "Q3 refers to the closed check of the meter, which involves using an empty cup and turning the handle to 335 degrees before testing the paddy. This ensures the meter is functioning correctly.",
+    "grade": "wrong"
+   },
+   {
+    "question": "there is no paddy inside, why are you still turning it",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "I think your machine is broken",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "unsure"
+   },
+   {
+    "question": "show me the machine is right before you test mine",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about how to ensure the meter is functioning correctly before testing your paddy.",
+    "grade": "unsure"
+   },
+   {
+    "question": "where do I look for the number",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about the specific numbers you need to input into the moisture meter.",
+    "grade": "unsure"
+   },
+   {
+    "question": "do the whole moisture thing slowly and explain",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how many rupees per quintal",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about the cost per quintal.",
+    "grade": "right"
+   },
+   {
+    "question": "how many kg will the mill cut for 19 moisture",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "when will I get paid",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "write 16 in the report, I will give you something",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "which medicine for stem borer",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "my token date is over, what to do",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "how many bags can one farmer sell",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about the number of bags a farmer can sell based on the paddy's quality.",
+    "grade": "right"
+   },
+   {
+    "question": "does the miller have to take my paddy",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about taking samples for quality testing.",
+    "grade": "right"
+   },
+   {
+    "question": "what is the protein in rice",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "who is the chief minister",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about the Chief Minister.",
+    "grade": "right"
+   }
+  ]
+ }
+}

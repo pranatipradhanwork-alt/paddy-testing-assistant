@@ -20,7 +20,7 @@ from checker import LIMITS, check_paddy
 from facts import NO_ANSWER, OUT_OF_SCOPE
 from readings import describe, explain, read_message
 from search import get_search
-from writer import write_answer
+from writer import source_of, write_answer
 
 ASK_SAMPLE = "Please also tell me the sample weight, for example: organic 0.3 g of 20 g."
 YES = re.compile(r"^\s*(yes|y|yeah|yep|ok|okay|correct|right|confirm)\b[\s.!]*$", re.I)
@@ -142,8 +142,9 @@ def search_facts(state):
         return {"steps": rest, "replies": state["replies"] + [reply], "trace": [f"search: {scope}"]}
     facts = [fact for fact, _ in search.search(question)]
     answer, by = write_answer(question, facts)
+    source = source_of(answer, facts)
     sources = [] if answer in (NO_ANSWER, OUT_OF_SCOPE) else [
-        {"title": facts[0]["title"], "status": facts[0]["status"]}]
+        {"title": source["title"], "status": source["status"]}]
     return {"steps": rest, "question": question, "replies": state["replies"] + [answer],
             "sources": state["sources"] + sources,
             "trace": [f"search: {[f['id'] for f in facts]}, written by {by}"]}

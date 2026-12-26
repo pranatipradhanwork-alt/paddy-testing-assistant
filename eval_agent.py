@@ -29,6 +29,7 @@ def dev():
 
 def test():
     from agent import Assistant
+    from eval_model import matches
 
     assistant, s = Assistant(), search_module.get_search()
     answers = {f["id"]: f["answer"] for f in s.facts}
@@ -43,7 +44,7 @@ def test():
         elif refusal:
             unsure += 1
             outcome = "unsure"
-        elif reply in [answers[f] for f in row["fact"]]:
+        elif any(matches(reply, answers[f]) for f in row["fact"]):
             right += 1
             outcome = "ok"
         else:

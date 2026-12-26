@@ -15,3 +15,8 @@ def test_good_model_answers_are_used(monkeypatch):
     for text in ("Up to 17% is allowed.", NO_ANSWER):
         monkeypatch.setattr(writer, "generate", lambda *_: text)
         assert writer.write_answer("limit?", FACTS) == (text, "fine-tuned model")
+
+
+def test_source_is_the_fact_the_answer_came_from():
+    facts = FACTS + [{"title": "Organic limit", "answer": "Organic matter can be at most 1%."}]
+    assert writer.source_of("At most 1% organic matter is allowed.", facts)["title"] == "Organic limit"

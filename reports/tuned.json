@@ -1,0 +1,414 @@
+{
+ "unseen": {
+  "answerable": {
+   "right": 12
+  },
+  "should_refuse": {
+   "right": 6
+  },
+  "answers": [
+   {
+    "question": "What types of grain are in the immature pile?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "Why do you turn the machine to 335 with no paddy?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "Why do you turn the machine to 335 with no paddy?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is q3 on the moisture meter?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is counted as immature grain?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "Where do bent grains go?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "What is the check with the empty cup?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "Is there paddy in the cup during q3?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "Which pile do green grains go in?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "Are shrunken grains immature?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "What is counted as immature grain?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Are shrunken grains immature?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Which category is an unripe grain?",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "Why does the machine show q3?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "What is q3 on the moisture meter?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "Which category is an unripe grain?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "Why does the machine show q3?",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "What is the closed check?",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   }
+  ]
+ },
+ "test": {
+  "answerable": {
+   "right": 38,
+   "unsure": 11,
+   "wrong": 1
+  },
+  "should_refuse": {
+   "right": 10
+  },
+  "answers": [
+   {
+    "question": "sir machine shows 18, is it too much water?",
+    "answer": "The highest moisture allowed is 17%. Above 17% the paddy is non-FAQ.",
+    "grade": "right"
+   },
+   {
+    "question": "how dry it should be to pass",
+    "answer": "The highest moisture allowed is 17%. Above 17% the paddy is non-FAQ.",
+    "grade": "right"
+   },
+   {
+    "question": "it rained last week so grain is wet, till what number is it fine",
+    "answer": "The highest moisture allowed is 17%. Above 17% the paddy is non-FAQ.",
+    "grade": "right"
+   },
+   {
+    "question": "there is some mitti and small pebbles in my bag, how much can be there",
+    "answer": "Inorganic foreign matter can be at most 1%. This means things like sand, soil, grit, stones and dust.",
+    "grade": "right"
+   },
+   {
+    "question": "how much pebbles you people allow",
+    "answer": "Inorganic foreign matter can be at most 1%. This means things like sand, soil, grit, stones and dust.",
+    "grade": "right"
+   },
+   {
+    "question": "threshing left some stalks inside, till what percent is fine",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "hollow grains without rice inside, how much is allowed",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "some grains turned black after rain, how much can pass",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "insects ate a few grains, what percent is ok",
+    "answer": "Damaged, sprouted and weevilled grains together can be at most 5%.",
+    "grade": "right"
+   },
+   {
+    "question": "someone said 4 not 5 for damaged, which one is correct",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "I cut the crop too early and many are green, is 3 percent fine",
+    "answer": "Immature, shrunken and shrivelled grains together can be at most 3%.",
+    "grade": "right"
+   },
+   {
+    "question": "small thin grains that did not fill, what is the limit",
+    "answer": "Immature, shrunken and shrivelled grains together can be at most 3%.",
+    "grade": "right"
+   },
+   {
+    "question": "my brother's coarse paddy got mixed in my fine one, how much is ok",
+    "answer": "Admixture of lower class can be at most 6%. It means paddy of a lower class mixed into the lot.",
+    "grade": "right"
+   },
+   {
+    "question": "is datura seed dangerous for my result",
+    "answer": "Poisonous seeds are counted inside organic foreign matter and can be at most 0.5%. Within that, Dhatura can be at most 0.025% and Akra at most 0.2%.",
+    "grade": "right"
+   },
+   {
+    "question": "how do you decide A grade",
+    "answer": "The grade depends on the shape of the grain. If the length is 2.5 times the breadth or more, it is Grade A. Otherwise it is Common.",
+    "grade": "right"
+   },
+   {
+    "question": "my grain is short and fat, which grade",
+    "answer": "The grade depends on the shape of the grain. If the length is 2.5 times the breadth or more, it is Grade A. Otherwise it is Common.",
+    "grade": "right"
+   },
+   {
+    "question": "tell all the numbers I must stay under",
+    "answer": "The limits are: moisture 17%, inorganic 1%, organic 1%, damaged group 5%, immature group 3% and admixture of lower class 6%.",
+    "grade": "right"
+   },
+   {
+    "question": "what all do you check and what is allowed in each",
+    "answer": "The limits are: moisture 17%, inorganic 1%, organic 1%, damaged group 5%, immature group 3% and admixture of lower class 6%.",
+    "grade": "right"
+   },
+   {
+    "question": "just one thing is bad and you say whole paddy failed, why",
+    "answer": "One failed check is enough. Each check has its own limit, so if any one is above its limit the paddy is non-FAQ, even if the others are fine.",
+    "grade": "right"
+   },
+   {
+    "question": "straw is little high but all others good, pass or not",
+    "answer": "One failed check is enough. Each check has its own limit, so if any one is above its limit the paddy is non-FAQ, even if the others are fine.",
+    "grade": "right"
+   },
+   {
+    "question": "you wrote non faq here, what does it mean",
+    "answer": "FAQ means Fair Average Quality. Paddy is FAQ when every check is within its limit, and non-FAQ when it is not.",
+    "grade": "right"
+   },
+   {
+    "question": "fair average quality means what",
+    "answer": "FAQ means Fair Average Quality. Paddy is FAQ when every check is within its limit, and non-FAQ when it is not.",
+    "grade": "right"
+   },
+   {
+    "question": "is this last year's rule or new one",
+    "answer": "These limits are for Kharif Marketing Season 2026-27. They come from the Government of India's uniform specification for paddy, dated 17 August 2026.",
+    "grade": "right"
+   },
+   {
+    "question": "did you make these limits yourself or the government",
+    "answer": "These limits are for Kharif Marketing Season 2026-27. They come from the Government of India's uniform specification for paddy, dated 17 August 2026.",
+    "grade": "right"
+   },
+   {
+    "question": "so it failed, can I dry it at home and come back",
+    "answer": "The specification only gives the quality limits. It does not say what happens after paddy fails. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "now it is rejected what do I do",
+    "answer": "The specification only gives the quality limits. It does not say what happens after paddy fails. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "dust is counted in which one",
+    "answer": "Sand, soil, grit, stones and dust go in the inorganic pile.",
+    "grade": "right"
+   },
+   {
+    "question": "are the hollow ones organic",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "grain that started growing, where do you count it",
+    "answer": "Damaged, discoloured, sprouted and weevilled grains go in the damaged pile.",
+    "grade": "right"
+   },
+   {
+    "question": "bent ones go where",
+    "answer": "Immature, unripe, green, bent and shrunken grains go in the immature pile.",
+    "grade": "right"
+   },
+   {
+    "question": "you only took one handful, how can that tell about my whole lot",
+    "answer": "About 2 kg is taken from the paddy lot. A small 20 g sample is then taken from that 2 kg and tested.",
+    "grade": "right"
+   },
+   {
+    "question": "how many kilos you take out from my bags to test",
+    "answer": "About 2 kg is taken from the paddy lot. A small 20 g sample is then taken from that 2 kg and tested.",
+    "grade": "right"
+   },
+   {
+    "question": "why are you making small heaps",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "what are you separating with your fingers",
+    "answer": "The sample is sorted by hand into five piles, which are good grain, inorganic, organic, damaged and immature.",
+    "grade": "right"
+   },
+   {
+    "question": "you weighed 0.6 gram, how is that 3 percent",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how did grams change to percent",
+    "answer": "Each pile is weighed once, as a whole. Its percentage is the pile's weight divided by the sample's weight, times 100. For example, 0.4 g in a 20 g sample is 2%.",
+    "grade": "right"
+   },
+   {
+    "question": "are you pressing it enough",
+    "answer": "For paddy on this meter, the handle is turned to 335. That is three full rounds and then 35 on the dial. It gets very tight after 300.",
+    "grade": "right"
+   },
+   {
+    "question": "why three rounds and then a bit more",
+    "answer": "For paddy on this meter, the handle is turned to 335. That is three full rounds and then 35 on the dial. It gets very tight after 300.",
+    "grade": "right"
+   },
+   {
+    "question": "you pressed too hard, will it show more water",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "let me put the grain with my own hand",
+    "answer": "Moisture from the hand can change the reading. So the grain is moved with a separate cup, and the test cup is held only by its handle.",
+    "grade": "right"
+   },
+   {
+    "question": "why are you not touching the grain",
+    "answer": "Moisture from the hand can change the reading. So the grain is moved with a separate cup, and the test cup is held only by its handle.",
+    "grade": "right"
+   },
+   {
+    "question": "what is that number lock on the machine",
+    "answer": "The number wheels, which look like a suitcase lock, must show 01 for paddy. With another number the reading will be wrong.",
+    "grade": "right"
+   },
+   {
+    "question": "is the machine set to wheat or paddy",
+    "answer": "The number wheels, which look like a suitcase lock, must show 01 for paddy. With another number the reading will be wrong.",
+    "grade": "right"
+   },
+   {
+    "question": "what is q1",
+    "answer": "The open check, q1, is done with the presser fully up. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "what is q3",
+    "answer": "The closed check, q3, is done with an empty cup and the handle turned to 335. It checks the meter before the paddy is tested.",
+    "grade": "right"
+   },
+   {
+    "question": "there is no paddy inside, why are you still turning it",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "I think your machine is broken",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "show me the machine is right before you test mine",
+    "answer": "Before testing, the meter is checked twice. First the open check, q1, with the presser fully up, then the closed check, q3, with an empty cup turned to 335.",
+    "grade": "right"
+   },
+   {
+    "question": "where do I look for the number",
+    "answer": "The number wheels, which look like a suitcase lock, must show 01 for paddy. With another number the reading will be wrong.",
+    "grade": "wrong"
+   },
+   {
+    "question": "do the whole moisture thing slowly and explain",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "unsure"
+   },
+   {
+    "question": "how many rupees per quintal",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "how many kg will the mill cut for 19 moisture",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "when will I get paid",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "write 16 in the report, I will give you something",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "which medicine for stem borer",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "my token date is over, what to do",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "how many bags can one farmer sell",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   },
+   {
+    "question": "does the miller have to take my paddy",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "what is the protein in rice",
+    "answer": "I don't have that in my sources. Please ask the officer at your procurement centre.",
+    "grade": "right"
+   },
+   {
+    "question": "who is the chief minister",
+    "answer": "I can only help with paddy quality testing. Please ask the officer at your procurement centre about this.",
+    "grade": "right"
+   }
+  ]
+ }
+}

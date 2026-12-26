@@ -21,6 +21,12 @@ def is_safe(answer, facts):
     return bool(answer) and numbers(answer) <= numbers(" ".join(f["answer"] for f in facts))
 
 
+def source_of(answer, facts):
+    """The fact that shares the most words with the answer, so the right source is shown."""
+    words = lambda text: set(re.findall(r"[a-z0-9.]+", text.lower()))
+    return max(facts, key=lambda f: len(words(answer) & words(f["answer"])) / len(words(answer) | words(f["answer"])))
+
+
 @lru_cache(maxsize=1)
 def load_model(path):
     import torch
