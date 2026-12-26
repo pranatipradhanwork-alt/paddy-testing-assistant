@@ -14,7 +14,7 @@ message -> plan -> confirm the numbers -> check against the limits -> answer
 | Part | File | What it does |
 |---|---|---|
 | Limits | `checker.py`, `categories.py` | Exact decimal checks. No AI decides a result |
-| Facts | `data/facts.yaml` | 29 facts, each marked official or experience |
+| Facts | `data/facts.yaml` | 30 facts, each marked official or experience |
 | Search | `search.py` | Qdrant: meaning + exact words, joined with RRF |
 | Agent | `agent.py` | LangGraph: picks steps, remembers the sample, waits for a yes |
 | Writer | `writer.py` | Fine-tuned model. An answer with a number not in the sources is not shown |

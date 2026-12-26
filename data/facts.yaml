@@ -248,6 +248,20 @@
     - How many grams are tested?
     - Where does the 20 gram sample come from?
     - How much paddy is taken from the lot?
+- id: sample_size
+  title: Why the sample is 20 g
+  status: experience
+  added_after_training: true
+  answer: The standard sample is 20 g, and that is also the most that is taken. Using only 10 g is not good practice, because a smaller sample gives a less accurate result.
+  questions:
+    - Can you use 10 grams instead of 20?
+    - Why is the sample 20 grams and not 10?
+    - Is a 10 gram sample allowed?
+    - Which is better, a 10 gram or a 20 gram sample?
+    - Does a bigger sample give a more accurate result?
+    - Someone tested my paddy with 10 grams, is that okay?
+    - Can you test more than 20 grams?
+    - What is the maximum sample size?
 - id: sorting
   title: How the sample is sorted
   status: experience

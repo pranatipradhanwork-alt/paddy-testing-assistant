@@ -21,7 +21,7 @@ RELATED = [
     {"inorganic_limit", "inorganic_items", "organic_limit", "organic_items"},
     {"damaged_limit", "damaged_four_rule", "damaged_items"},
     {"immature_limit", "immature_items"},
-    {"sampling", "sorting", "percentage", "inorganic_items", "organic_items", "damaged_items", "immature_items"},
+    {"sampling", "sample_size", "sorting", "percentage", "inorganic_items", "organic_items", "damaged_items", "immature_items"},
     {"pressure", "no_touch", "meter_code", "open_check", "closed_check", "meter_working",
      "read_moisture", "moisture_steps"},
     {"one_fail", "faq_meaning", "after_failure"},
@@ -60,7 +60,9 @@ def rows_for(fact, questions, pool, rng, copies):
 
 def build(seed=7):
     rng = random.Random(seed)
-    facts = load_facts()
+    # Facts added later are left out, so this stays the data the model was trained
+    # on. Remove the mark in facts.yaml before training again.
+    facts = [f for f in load_facts() if not f.get("added_after_training")]
     trainable = [f for f in facts if not f.get("holdout")]
     scope = load_out_of_scope()
     train, val, unseen = [], [], []
