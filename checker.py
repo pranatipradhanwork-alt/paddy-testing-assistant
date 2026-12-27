@@ -21,14 +21,16 @@ LIMITS = {
     "immature": Decimal("3.0"),
     "admixture": Decimal("6.0"),
 }
+# On the report form, but not normally tested. Left blank, it does not hold up a result.
+OPTIONAL = {"admixture"}
 
 
 def check_paddy(results, grade="A"):
     """Return the status, the extra in each failed section, and what is untested.
 
     status: "non-FAQ"    at least one section is above its limit
-            "FAQ"        every section was tested and is within its limit
-            "incomplete" nothing failed, but some sections were not tested
+            "FAQ"        every required section was tested and is within its limit
+            "incomplete" nothing failed, but some required sections were not tested
     """
     if grade not in ("A", "Common"):
         raise ValueError("grade must be 'A' or 'Common'")
@@ -53,7 +55,7 @@ def check_paddy(results, grade="A"):
 
     if extras:
         status = "non-FAQ"
-    elif not_tested:
+    elif set(not_tested) - OPTIONAL:
         status = "incomplete"
     else:
         status = "FAQ"

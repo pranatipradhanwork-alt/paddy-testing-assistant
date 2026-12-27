@@ -61,9 +61,10 @@ def explain(result):
         lines.append("Result: non-FAQ. One check above its limit is enough.")
         lines += [f"- {LABELS[s]} is {extra:g}% above the limit." for s, extra in result["extras"].items()]
     elif result["status"] == "FAQ":
-        lines.append("Result: FAQ. Every check is within its limit.")
+        lines.append("Result: FAQ. Every check is within its limit." if not result["not_tested"]
+                     else "Result: FAQ. Every check that was done is within its limit.")
     else:
         lines.append("Nothing tested so far is above its limit, but the result is not complete.")
     if result["not_tested"]:
-        lines.append("Not tested yet: " + ", ".join(LABELS[s].lower() for s in result["not_tested"]) + ".")
+        lines.append(("Not tested: " if result["status"] == "FAQ" else "Not tested yet: ") + ", ".join(LABELS[s].lower() for s in result["not_tested"]) + ".")
     return "\n".join(lines)

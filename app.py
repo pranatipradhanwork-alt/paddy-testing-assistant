@@ -4,6 +4,7 @@ Nothing is saved to disk. Conversations live in memory until the app restarts.
 """
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
@@ -12,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from agent import Assistant
 from categories import CATEGORIES
-from checker import LIMITS, SEASON, check_paddy
+from checker import LIMITS, OPTIONAL, SEASON, check_paddy
 from readings import LABELS, explain
 from search import get_search
 
@@ -43,6 +44,11 @@ def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
+@app.get("/photos/{name}")
+def photo(name: Literal["sacks.jpg", "kit.jpg"]):
+    return FileResponse(Path(__file__).parent / "static" / "photos" / name)
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -52,7 +58,7 @@ def health():
 def limits():
     return {"season": SEASON, "limits": [
         {"id": name, "label": LABELS[name], "limit": float(limit),
-         "items": CATEGORIES.get(name, [])} for name, limit in LIMITS.items()]}
+         "items": CATEGORIES.get(name, []), "optional": name in OPTIONAL} for name, limit in LIMITS.items()]}
 
 
 @app.post("/chat")

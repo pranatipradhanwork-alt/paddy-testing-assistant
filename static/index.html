@@ -4,103 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paddy testing assistant</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2520;--muted:#5d6961;--line:#dde2dc;--accent:#1f6b45;--soft:#e7f1eb;--bad:#a8321f;--badsoft:#fbeae6;--warn:#7a5a00;--warnsoft:#fdf4da}
+:root{--bg:#eef0ee;--card:#fff;--ink:#16211b;--muted:#56625b;--line:#d3d9d5;--strong:#8a968f;--accent:#17402b;--bad:#9c2415;--ok:#17603a;--warn:#6d5200}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{padding:20px 16px 8px;max-width:1040px;margin:auto}
-h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}
-header p{margin:4px 0 0;color:var(--muted)}
-main{max-width:1040px;margin:auto;padding:12px 16px 32px;display:grid;gap:16px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-#log{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.msg{padding:10px 14px;border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
-.me{background:var(--accent);color:#fff;align-self:flex-end}.bot{background:var(--soft);align-self:flex-start}
-.src{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
-.row{display:flex;gap:8px}
-input,select,button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);padding:8px 12px;background:#fff;color:var(--ink)}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #8fc3a7;outline-offset:1px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--accent);color:#fff}
+.bar{max-width:1120px;margin:auto;padding:16px 24px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:19px;font-weight:600;margin:0}
+.bar p{margin:0;font-size:14px;color:#cfddd4}
+html{scroll-behavior:smooth}section{scroll-margin-top:64px}
+header{position:sticky;top:-56px;z-index:1}
+nav{max-width:1120px;margin:auto;padding:0 24px;display:flex;gap:28px;border-top:1px solid #3a5f4b}
+nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:11px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{border-color:#fff}nav a:focus-visible{outline-color:#fff;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+main{max-width:1120px;margin:auto;padding:24px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px}
+h2{font-size:16px;font-weight:600;margin:0;padding:14px 20px;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;color:inherit;min-height:44px;border-radius:3px;border:1px solid var(--strong);background:#fff;padding:8px 12px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #2a7f56;outline-offset:2px}
+button{cursor:pointer;font-weight:600}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+button.main:hover{background:#0f2e1f}
+
+#log{height:min(56vh,520px);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;max-width:60ch}
+.me{align-self:flex-end;max-width:85%;background:#e9edea;border-radius:3px;padding:8px 12px;font-weight:500}
+.src{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 16px}
+.chips button{font-size:14px;font-weight:500;border-color:var(--line);padding:6px 12px}
+.chips button:hover{border-color:var(--accent)}
+.row{display:flex;gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
 .row input{flex:1;min-width:0}
-button{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer;font-weight:600}
-button:disabled{opacity:.6;cursor:default}
-button.plain{background:#fff;color:var(--accent);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-label.f{display:grid;grid-template-columns:1fr 124px;align-items:center;gap:8px;margin-bottom:8px}
-label small{color:var(--muted);display:block}
-#result{margin-top:12px;padding:12px;border-radius:8px;white-space:pre-wrap;display:none}
-.FAQ{background:var(--soft)}.non-FAQ,.error{background:var(--badsoft);color:var(--bad)}.incomplete{background:var(--warnsoft);color:var(--warn)}
-@media(max-width:760px){main{grid-template-columns:1fr}#log{height:46vh}}
-footer{max-width:1040px;margin:auto;padding:0 16px 24px;font-size:14px;color:var(--muted)}footer a{color:inherit}
 details{margin-top:8px;font-size:14px;white-space:normal}
-summary{cursor:pointer;color:var(--accent);font-weight:600;padding:4px 0}
-summary:focus-visible{outline:3px solid #8fc3a7;outline-offset:1px;border-radius:4px}
-details ol{margin:6px 0 0;padding-left:20px}details li{margin-bottom:6px}
-.ms,details li div{color:var(--muted)}
-#fields label.f{grid-template-columns:minmax(0,1fr) 84px}
-label small.limit{display:inline-block;white-space:nowrap;padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:15px;font-weight:700}
-label.f{margin-bottom:12px}
+summary{cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+details ol{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+details li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+details b{font-weight:600}.ms,details li div{color:var(--muted)}
+details li div{grid-column:1/-1}
+
+label.f{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line)}
+label.f>span{font-weight:600}
+label.f .limit{font-weight:600;color:var(--accent);white-space:nowrap;margin-left:6px}
+label.f small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+label.f .over{color:var(--bad);font-weight:600}
+.pc{position:relative}.pc input{width:100%;padding-right:32px;text-align:right}
+.pc::after{content:"%";position:absolute;right:12px;top:10px;color:var(--muted)}
+label.f.bad input{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.act{padding:16px 20px}.act button{width:100%}
+#result{display:none;margin:0 20px 20px;padding:14px 16px;border:1px solid;border-left-width:6px;border-radius:3px;white-space:pre-wrap}
+#result b{display:block;font-size:21px;font-weight:600;line-height:1.3}
+#result span{color:var(--ink)}
+.FAQ{color:var(--ok)}.non-FAQ,.error{color:var(--bad)}.incomplete{color:var(--warn)}
+.how{grid-column:1/-1}
+.how ol{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.how li{counter-increment:step;padding:16px 20px 20px;border-left:1px solid var(--line)}.how li:first-child{border-left:0}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px;border-bottom:1px solid var(--line)}
+.photos figure{margin:0}.photos figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+.how li img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;margin-bottom:12px}
+.how h3{font-size:16px;font-weight:600;margin:0 0 4px}.how h3::before{content:counter(step) ". "}
+.how p{margin:0;font-size:15px;color:var(--muted)}
+footer{max-width:1120px;margin:auto;padding:0 24px 32px;font-size:14px;color:var(--muted)}footer a{color:inherit}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}#log{height:46vh}.bar{padding:14px 16px}nav{padding:0 16px;gap:0;justify-content:space-between}nav a{font-size:14px}header{top:-75px}footer{padding:0 16px 24px}
+label.f,.row,.act{padding-left:16px;padding-right:16px}h2{padding:12px 16px}#log{padding:16px}.chips{padding:0 16px 14px}label.f{grid-template-columns:minmax(0,1fr) 96px;gap:12px}#result{margin:0 16px 16px}
+.photos{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.how ol{grid-template-columns:minmax(0,1fr)}.how li{padding:14px 16px;border-left:0;border-top:1px solid var(--line)}.how li:first-child{border-top:0}}
 </style>
 </head>
 <body>
-<header><h1>Paddy testing assistant</h1><p>Explains how paddy is tested and checks a sample against the <span id="season">official</span> limits.</p></header>
+<header><div class="bar"><h1>Paddy testing assistant</h1><p>Government of India limits, <span id="season">current season</span></p></div>
+<nav aria-label="Sections"><a href="#ask">Ask a question</a><a href="#sample">Check a sample</a><a href="#how">How paddy is tested</a></nav></header>
 <main>
-<section>
-<h2>Ask a question</h2>
+<section id="ask">
+<h2>Ask about testing</h2>
 <div id="log" aria-live="polite"></div>
 <div class="chips" id="chips"></div>
-<form class="row" id="chat"><input id="q" aria-label="Your question" placeholder="Ask, or type: moisture 18.2" maxlength="500" autocomplete="off" required><button>Send</button></form>
+<form class="row" id="chat"><input id="q" aria-label="Your question" placeholder="Type a question or a reading" maxlength="500" autocomplete="off" required><button class="main">Ask</button></form>
 </section>
-<section>
+<section id="sample">
 <h2>Check a sample</h2>
 <form id="check">
 <label class="f"><span>Grade</span><select id="grade"><option>A</option><option>Common</option></select></label>
 <div id="fields"></div>
-<button style="width:100%">Check</button>
+<div class="act"><button class="main">Check sample</button></div>
 </form>
 <div id="result" role="status"></div>
+</section>
+<section class="how" id="how">
+<h2>How your paddy is tested</h2>
+<div class="photos">
+<figure><img src="photos/sacks.jpg" width="1100" height="619" loading="lazy" alt="Jute sacks of paddy stacked in rows on a blue sheet"><figcaption>Paddy waiting at a purchase centre</figcaption></figure>
+<figure><img src="photos/kit.jpg" width="915" height="515" loading="lazy" alt="Platform scales, brass sieves, meters and a grain analysis kit bag, decorated with marigolds"><figcaption>Weighing scales, sieves and the grain testing kit</figcaption></figure>
+</div>
+<ol>
+<li data-photo="sample"><h3>Take the sample</h3><p>About 2 kg is taken from the lot, then 20 g from that.</p></li>
+<li data-photo="piles"><h3>Sort it by hand</h3><p>Five piles: good, inorganic, organic, damaged and immature.</p></li>
+<li data-photo="weighing"><h3>Weigh each pile</h3><p>Each pile is weighed once. Its share of the 20 g sample is the percentage.</p></li>
+<li data-photo="meter"><h3>Test the moisture</h3><p>The meter is checked first. Then the paddy goes in, untouched by hand.</p></li>
+<li><h3>Compare with the limits</h3><p>One result above its limit makes the paddy non-FAQ.</p></li>
+</ol>
 </section>
 </main>
 <footer>A demo for learning, not an official result. Please do not type names or phone numbers. <a href="https://github.com/pranatipradhanwork-alt/paddy-testing-assistant">Code and test scores</a></footer>
 <script>
 const $ = id => document.getElementById(id);
+const el = (tag, text = "", cls = "") => Object.assign(document.createElement(tag), {textContent: text, className: cls});
 let thread = null;
 function add(text, who, sources = []) {
-  const box = document.createElement("div");
-  box.className = "msg " + who;
-  box.textContent = who === "bot" ? text.replace(/ (?=[2-9]\. [A-Z])/g, "\n") : text;  // numbered steps on their own lines
-  for (const s of sources) {
-    const note = document.createElement("span");
-    note.className = "src";
-    note.textContent = s.title + (s.status === "official" ? " · official specification" : " · from a quality analyst's testing practice");
-    box.append(note);
-  }
+  // numbered steps go on their own lines
+  const box = el("div", who === "bot" ? text.replace(/ (?=[2-9]\. [A-Z])/g, "\n") : text, "msg " + who);
+  for (const s of sources)
+    box.append(el("span", "Source: " + s.title + (s.status === "official" ? ", official specification" : ", a quality analyst's testing practice"), "src"));
   $("log").append(box);
   box.scrollIntoView({block: "nearest"});
   return box;
 }
 function showSteps(box, steps) {
-  const details = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ol");
   const time = ms => ms < 1 ? "under 1 ms" : ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s";
-  summary.textContent = `See the ${steps.length} steps (${time(steps.reduce((t, s) => t + s.ms, 0))})`;
+  const details = el("details"), list = el("ol");
   for (const s of steps) {
-    const item = document.createElement("li"), name = document.createElement("b"), ms = document.createElement("span");
-    name.textContent = s.step; ms.textContent = " " + time(s.ms); ms.className = "ms";
-    const detail = document.createElement("div"); detail.textContent = s.detail;
-    item.append(name, ms, detail); list.append(item);
+    const item = el("li");
+    item.append(el("b", s.step), el("span", time(s.ms), "ms"), el("div", s.detail));
+    list.append(item);
   }
-  details.append(summary, list);
+  details.append(el("summary", `See the ${steps.length} steps (${time(steps.reduce((t, s) => t + s.ms, 0))})`), list);
   details.ontoggle = () => details.open && details.scrollIntoView({block: "nearest"});
   box.append(details);
+  box.scrollIntoView({block: "nearest"});
 }
 function chips(list) {
   $("chips").replaceChildren(...list.map(text => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "plain"; b.textContent = text;
+    const b = el("button", text);
+    b.type = "button";
     b.onclick = () => send(text);
     return b;
   }));
 }
-const START = ["What is the moisture limit?", "One check failed. Is it non-FAQ?", "How do you test moisture?"];
+const START = ["What is FAQ?", "What is non-FAQ?", "What is the moisture limit?", "How do you test moisture?"];
 async function post(url, body) {
   const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
   const data = await r.json();
@@ -123,29 +165,49 @@ async function send(text) {
   busy = false;
 }
 $("chat").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); if (t && !busy) { $("q").value = ""; send(t); } };
-$("grade").onchange = () => { const f = $("f-admixture"); f.closest("label").style.display = $("grade").value === "Common" ? "none" : ""; };
+
+function clearResult() {
+  $("result").style.display = "none";
+  for (const row of $("fields").querySelectorAll(".bad")) { row.classList.remove("bad"); row.querySelector(".over").remove(); }
+}
+function show(status, title, text) {
+  $("result").className = status;
+  $("result").replaceChildren(el("b", title), el("span", text));
+  $("result").style.display = "block";
+}
+const TITLES = {FAQ: "FAQ", "non-FAQ": "Non-FAQ", incomplete: "Not complete"};
+$("grade").onchange = () => { clearResult(); $("f-admixture").closest("label").style.display = $("grade").value === "Common" ? "none" : ""; };
+$("fields").oninput = clearResult;
 $("check").onsubmit = async e => {
   e.preventDefault();
-  const readings = {}, box = $("result");
+  clearResult();
+  const readings = {};
   for (const f of $("fields").querySelectorAll("input"))
     if (f.value !== "" && !($("grade").value === "Common" && f.id === "f-admixture")) readings[f.id.slice(2)] = Number(f.value);
-  box.style.display = "block";
-  if (!Object.keys(readings).length) { box.className = "error"; box.textContent = "Enter at least one reading."; return; }
-  try { const r = await post("/check", {readings, grade: $("grade").value}); box.className = r.status; box.textContent = r.text; }
-  catch (err) { box.className = "error"; box.textContent = err.message; }
+  if (!Object.keys(readings).length) return show("error", "No readings yet", "Enter at least one reading.");
+  try {
+    const r = await post("/check", {readings, grade: $("grade").value});
+    for (const [id, extra] of Object.entries(r.extras)) {
+      const row = $("f-" + id).closest("label");
+      row.classList.add("bad");
+      row.firstChild.append(el("small", extra + "% above the limit", "over"));
+    }
+    show(r.status, TITLES[r.status], r.text.replace(/^Result: (non-)?FAQ\. /, ""));
+  } catch (err) { show("error", "Please check the numbers", err instanceof TypeError ? "No connection. Please try again." : err.message); }
 };
 fetch("/limits").then(r => r.json()).then(d => {
   $("season").textContent = d.season;
   for (const l of d.limits) {
-    const label = document.createElement("label"), name = document.createElement("span"), small = document.createElement("small"), input = document.createElement("input");
-    label.className = "f"; name.textContent = l.label; small.textContent = "Limit " + l.limit + "%"; small.className = "limit"; name.append(" ", small);
-    if (l.items.length) { const items = document.createElement("small"); items.textContent = "(" + l.items.join(", ") + ")"; name.append(items); }
-    label.append(name, input); $("fields").append(label);
-    Object.assign(input, {id: "f-" + l.id, type: "number", min: 0, max: 100, step: "any", inputMode: "decimal", placeholder: "%"});
+    const label = el("label", "", "f"), name = el("span", l.label), box = el("span", "", "pc"), input = el("input");
+    name.append(el("span", "Limit " + l.limit + "%", "limit"));
+    if (l.items.length) name.append(el("small", "(" + l.items.join(", ") + ")"));
+    if (l.optional) name.append(el("small", "Not normally tested. You can leave it empty."));
+    Object.assign(input, {id: "f-" + l.id, type: "number", min: 0, max: 100, step: "any", inputMode: "decimal"});
+    box.append(input); label.append(name, box); $("fields").append(label);
   }
 });
 chips(START);
-add("Ask me how paddy is tested, or type your readings, for example: moisture 18.2, organic 0.8", "bot");
+add("Ask how paddy is tested, or type your readings, for example: moisture 18.2, organic 0.8", "bot");
 </script>
 </body>
 </html>

@@ -13,7 +13,7 @@ def client():
 def test_page_health_and_limits(client):
     assert "Paddy testing assistant" in client.get("/").text
     assert client.get("/health").json() == {"status": "ok"}
-    assert {"id": "moisture", "label": "Moisture", "limit": 17.0, "items": []} in client.get("/limits").json()["limits"]
+    assert {"id": "moisture", "label": "Moisture", "limit": 17.0, "items": [], "optional": False} in client.get("/limits").json()["limits"]
     inorganic = client.get("/limits").json()["limits"][1]
     assert inorganic["items"] == ["sand", "soil", "grit", "stones", "dust"]
 
@@ -32,3 +32,21 @@ def test_check(client):
     assert client.post("/check", json={"readings": {"moisture": 101}}).status_code == 422
     assert client.post("/check", json={"readings": {"price": 1}}).status_code == 422
     assert client.post("/chat", json={"message": ""}).status_code == 422
+
+
+def test_photos(client):
+    photo = client.get("/photos/sacks.jpg")
+    assert photo.status_code == 200 and photo.headers["content-type"] == "image/jpeg"
+    assert client.get("/photos/other.jpg").status_code == 422
+
+
+@pytest.mark.parametrize("question", ["What is FAQ?", "what is non faq", "how will you know if this is faq or non faq"])
+def test_explains_faq(client, question):
+    reply = client.post("/chat", json={"message": question}).json()["reply"]
+    assert "Fair Average Quality" in reply and "every check is within its limit" in reply
+
+
+@pytest.mark.parametrize("question", ["how to make pizza", "how do i test a car battery", "how to lose weight"])
+def test_refuses_everyday_topics(client, question):
+    answer = client.post("/chat", json={"message": question}).json()
+    assert answer["sources"] == [] and "officer" in answer["reply"]

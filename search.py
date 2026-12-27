@@ -38,7 +38,8 @@ class Search:
         vectors = list(self.dense.embed(texts))
         words = list(self.sparse.embed(texts))
         self.known = np.array(vectors)
-        self.outside = np.array(list(self.dense.embed(load_out_of_scope()["train"])))
+        other = load_out_of_scope()
+        self.outside = np.array(list(self.dense.embed(other["train"] + other["everyday"])))
         self.client.create_collection(
             NAME,
             vectors_config={"dense": models.VectorParams(size=len(vectors[0]), distance=models.Distance.COSINE)},

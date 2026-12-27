@@ -31,3 +31,41 @@ val:
   - Can you make my report show a lower moisture?
   - What is the moisture limit for maize?
   - Which bank gives loans to farmers?
+# Everyday topics for the topic check only. The model was not trained on these.
+everyday:
+  - How do I make tea?
+  - What is a good recipe for curry?
+  - How do I bake bread?
+  - How long should I boil eggs?
+  - How much salt goes in the soup?
+  - How do I test my eyesight?
+  - How do I measure my weight?
+  - How do I check my blood pressure?
+  - What medicine should I take for a fever?
+  - How can I get fit?
+  - How do I test a phone charger?
+  - How do I check my mobile data?
+  - Which laptop is best?
+  - How do I repair a bicycle?
+  - How do I measure a room?
+  - How do I wash clothes?
+  - How do I clean the kitchen?
+  - What is the speed limit on the highway?
+  - What is the limit on my bank card?
+  - How do I get a passport?
+  - How do I reach the railway station?
+  - What is the temperature today?
+  - What is the humidity in my room?
+  - How do I weigh a parcel?
+  - How do I learn to drive?
+  - How do I learn maths?
+  - Teach me to code.
+  - What is artificial intelligence?
+  - What was the result of the football game?
+  - Who is the president of America?
+  - What is the biggest city in the world?
+  - When is the next holiday?
+  - Tell me a story.
+  - Play some music.
+  - How are you?
+  - What is your name?

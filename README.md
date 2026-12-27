@@ -94,6 +94,7 @@ out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2
 
 ## Limits of this version
 
+- Admixture is on the report form but is not normally tested. Left blank, it is named in the result and does not hold it up.
 - The government rule has a footnote: the damaged pile without discoloured grains should stay within 4%. The checker does not test it, because the pile is weighed once.
 - Facts marked experience come from a working paddy quality analyst, not from a government document.
 - Training questions are written from the facts, so they are cleaner than real speech.
