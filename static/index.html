@@ -36,6 +36,8 @@ summary{cursor:pointer;color:var(--accent);font-weight:600;padding:4px 0}
 summary:focus-visible{outline:3px solid #8fc3a7;outline-offset:1px;border-radius:4px}
 details ol{margin:6px 0 0;padding-left:20px}details li{margin-bottom:6px}
 .ms,details li div{color:var(--muted)}
+label small.limit{width:fit-content;margin-top:4px;padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:15px;font-weight:700}
+label.f{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -135,7 +137,7 @@ fetch("/limits").then(r => r.json()).then(d => {
   $("season").textContent = d.season;
   for (const l of d.limits) {
     const label = document.createElement("label"), name = document.createElement("span"), small = document.createElement("small"), input = document.createElement("input");
-    label.className = "f"; name.textContent = l.label; small.textContent = "limit " + l.limit + "%";
+    label.className = "f"; name.textContent = l.label; small.textContent = "Limit " + l.limit + "%"; small.className = "limit";
     if (l.items.length) { const items = document.createElement("small"); items.textContent = "(" + l.items.join(", ") + ")"; name.append(items); }
     name.append(small);
     Object.assign(input, {id: "f-" + l.id, type: "number", min: 0, max: 100, step: "any", inputMode: "decimal", placeholder: "%"});
