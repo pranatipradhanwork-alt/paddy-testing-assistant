@@ -94,6 +94,7 @@ out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2
 
 ## Limits of this version
 
+- The government rule has a footnote: the damaged pile without discoloured grains should stay within 4%. The checker does not test it, because the pile is weighed once.
 - Facts marked experience come from a working paddy quality analyst, not from a government document.
 - Training questions are written from the facts, so they are cleaner than real speech.
 - The test set was looked at while the search was improved. Real farmers' questions are the fair test.

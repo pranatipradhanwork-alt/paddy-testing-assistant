@@ -11,7 +11,7 @@ from readings import read_message
     ("inorganic 0.2", {"inorganic": 0.2}),
     ("18% moisture", {"moisture": 18}),
     ("organic 0.3 g of 20 g", {"organic": 1.5}),
-    ("damaged without discoloured 4.5", {"damaged_without_discoloured": 4.5}),
+    ("damaged without discoloured 4.5", {}),
     ("What is the moisture limit?", {}),
     ("how many kg will the mill cut for 19 moisture", {}),
     ("what does 335 mean", {}),

@@ -61,7 +61,7 @@ def plan_with_llm(message, history):
     @tool
     def check_sample(readings: dict[str, float]) -> str:
         """Compare the farmer's own test readings, in percent, with the limits. Allowed names:
-        moisture, inorganic, organic, damaged_total, damaged_without_discoloured, immature, admixture."""
+        moisture, inorganic, organic, damaged_total, immature, admixture."""
 
     @tool
     def search_facts(question: str) -> str:

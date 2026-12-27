@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from agent import Assistant
+from categories import CATEGORIES
 from checker import LIMITS, SEASON, check_paddy
 from readings import LABELS, explain
 from search import get_search
@@ -50,7 +51,8 @@ def health():
 @app.get("/limits")
 def limits():
     return {"season": SEASON, "limits": [
-        {"id": name, "label": LABELS[name], "limit": float(limit)} for name, limit in LIMITS.items()]}
+        {"id": name, "label": LABELS[name], "limit": float(limit),
+         "items": CATEGORIES.get(name, [])} for name, limit in LIMITS.items()]}
 
 
 @app.post("/chat")

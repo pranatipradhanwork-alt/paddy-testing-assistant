@@ -135,7 +135,9 @@ fetch("/limits").then(r => r.json()).then(d => {
   $("season").textContent = d.season;
   for (const l of d.limits) {
     const label = document.createElement("label"), name = document.createElement("span"), small = document.createElement("small"), input = document.createElement("input");
-    label.className = "f"; name.textContent = l.label; small.textContent = "limit " + l.limit + "%"; name.append(small);
+    label.className = "f"; name.textContent = l.label; small.textContent = "limit " + l.limit + "%";
+    if (l.items.length) { const items = document.createElement("small"); items.textContent = "(" + l.items.join(", ") + ")"; name.append(items); }
+    name.append(small);
     Object.assign(input, {id: "f-" + l.id, type: "number", min: 0, max: 100, step: "any", inputMode: "decimal", placeholder: "%"});
     label.append(name, input); $("fields").append(label);
   }

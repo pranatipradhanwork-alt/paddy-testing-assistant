@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from checker import check_paddy
 
 GOOD = {"moisture": 16, "inorganic": 0.5, "organic": 0.5, "damaged_total": 3,
-        "damaged_without_discoloured": 2, "immature": 2, "admixture": 4}
+        "immature": 2, "admixture": 4}
 
 
 class CheckPaddy(unittest.TestCase):
@@ -25,11 +25,11 @@ class CheckPaddy(unittest.TestCase):
                          "damaged_total": 7.9, "immature": 5.9})
         self.assertEqual(r["status"], "non-FAQ")
         self.assertEqual(r["extras"], {"organic": 0.5, "damaged_total": 2.9, "immature": 2.9})
-        self.assertEqual(r["not_tested"], ["damaged_without_discoloured", "admixture"])
+        self.assertEqual(r["not_tested"], ["admixture"])
 
-    def test_four_percent_rule_inside_five(self):
-        r = check_paddy({**GOOD, "damaged_total": 4.8, "damaged_without_discoloured": 4.5})
-        self.assertEqual(r["extras"], {"damaged_without_discoloured": 0.5})
+    def test_damaged_pile_is_judged_as_a_whole(self):
+        self.assertEqual(check_paddy({**GOOD, "damaged_total": 5})["status"], "FAQ")
+        self.assertEqual(check_paddy({**GOOD, "damaged_total": 5.5})["extras"], {"damaged_total": 0.5})
 
     def test_moisture_is_listed_first(self):
         r = check_paddy({**GOOD, "immature": 5, "moisture": 18})
@@ -45,7 +45,7 @@ class CheckPaddy(unittest.TestCase):
 
     def test_bad_input_is_refused(self):
         for bad in ({"moisture": -1}, {"moisture": 101}, {"moisture": float("nan")}, {"moistur": 16},
-                    {"damaged_total": 2, "damaged_without_discoloured": 3}):
+                    {"damaged_without_discoloured": 3}):
             with self.assertRaises(ValueError):
                 check_paddy(bad)
 

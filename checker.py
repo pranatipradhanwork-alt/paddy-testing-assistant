@@ -2,6 +2,9 @@
 
 Source: Government of India, Uniform Specification of All Varieties of Paddy,
 Kharif Marketing Season 2026-27 (F. No. 8-1/2022-S&I, 17.08.2026).
+
+A footnote there also limits the damaged pile without discoloured grains to 4%.
+It is not checked here, because the pile is weighed once, as a whole.
 """
 from decimal import Decimal
 
@@ -15,8 +18,6 @@ LIMITS = {
     "organic": Decimal("1.0"),
     # damaged + discoloured + sprouted + weevilled
     "damaged_total": Decimal("5.0"),
-    # the same group without discoloured grains (footnote in the document)
-    "damaged_without_discoloured": Decimal("4.0"),
     "immature": Decimal("3.0"),
     "admixture": Decimal("6.0"),
 }
@@ -49,11 +50,6 @@ def check_paddy(results, grade="A"):
             raise ValueError(f"{section} must be between 0 and 100")
         if value > limit:
             extras[section] = float(value - limit)
-
-    total = results.get("damaged_total")
-    part = results.get("damaged_without_discoloured")
-    if total is not None and part is not None and part > total:
-        raise ValueError("damaged_without_discoloured cannot be more than damaged_total")
 
     if extras:
         status = "non-FAQ"

@@ -7,7 +7,6 @@ NAMES = {
     "moisture": "moisture",
     "inorganic": "inorganic",
     "organic": "organic",
-    "damaged without discoloured": "damaged_without_discoloured",
     "damaged": "damaged_total",
     "immature": "immature",
     "admixture": "admixture",
@@ -17,7 +16,6 @@ LABELS = {
     "inorganic": "Inorganic",
     "organic": "Organic",
     "damaged_total": "Damaged group",
-    "damaged_without_discoloured": "Damaged without discoloured",
     "immature": "Immature",
     "admixture": "Admixture of lower class",
 }

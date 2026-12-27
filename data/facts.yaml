@@ -57,7 +57,7 @@
 - id: damaged_four_rule
   title: The 4% rule inside the damaged group
   status: official
-  answer: Inside the 5% damaged group there is a second limit. Damaged, sprouted and weevilled grains, without the discoloured ones, can be at most 4%.
+  answer: The whole damaged group can be at most 5%. The written rule adds that damaged, sprouted and weevilled grains, without the discoloured ones, can be at most 4%. In practice the pile is weighed once, so this part is not measured separately.
   questions:
     - What is the 4 percent rule for damaged grains?
     - Is there a separate limit without discoloured grains?

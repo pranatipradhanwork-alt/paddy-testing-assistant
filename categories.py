@@ -1,6 +1,7 @@
 """What belongs in each category, and how a pile's weight becomes a percentage.
 
-The sample is sorted by hand into five piles: good grain and the four below.
+The sample is sorted by hand into five piles: good grain and the first four below.
+Admixture (another class of paddy mixed in) is a separate check.
 Each pile is weighed once, as a whole. The items only decide which pile
 something goes into; they are not weighed one by one.
 """
@@ -11,6 +12,7 @@ CATEGORIES = {
     "organic": ["sticks", "straw", "husk", "chaff", "empty grains"],
     "damaged_total": ["damaged", "discoloured", "sprouted", "weevilled"],
     "immature": ["immature", "unripe", "green", "bent", "shrunken"],
+    "admixture": ["coarse paddy mixed in Grade A"],
 }
 
 
