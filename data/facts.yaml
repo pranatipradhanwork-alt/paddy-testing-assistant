@@ -1,6 +1,7 @@
 # Every fact the assistant may use. One fact = one searchable chunk.
 # status: official   = in the Government of India specification, KMS 2026-27
 #         experience = from a working quality analyst, not a government document
+#         app        = about this assistant itself
 # holdout: true      = never used in training, so we can test on unseen facts
 - id: moisture_limit
   title: Moisture limit
@@ -238,6 +239,54 @@
     - Where do bent grains go?
     - Which category is an unripe grain?
     - What types of grain are in the immature pile?
+- id: whole_test
+  title: How paddy quality is checked
+  status: experience
+  added_after_training: true
+  answer: "The government has set limits for moisture, inorganic, organic, damaged and immature grains. Moisture is tested with a moisture meter. For the rest, trained staff sort a 20 g sample by hand and weigh each pile. Each result is then compared with its limit."
+  questions:
+    - How do you check the quality of paddy?
+    - How is paddy tested?
+    - How will my paddy be tested?
+    - What is the testing process?
+    - How do you check the grains?
+    - What are the steps of paddy testing?
+    - What tests do you do on my paddy?
+    - Explain the whole quality test.
+    - How do you decide the quality of my paddy?
+    - What happens to the paddy during the test?
+    - Is the quality checked by hand or by machine?
+- id: digital_machine
+  title: Retest and digital machine, if you doubt the result
+  status: experience
+  added_after_training: true
+  answer: If you have a real doubt about the result, you can ask for a retest. The testing staff decide if it is needed. There are also digital machines that can check the grain, but only a few, so they stay at the main office and not at every procurement centre.
+  questions:
+    - Can I ask for a retest?
+    - Please test my paddy again.
+    - I have a doubt about the result, can you test it again?
+    - What if I think the result is wrong?
+    - I do not agree with the test result.
+    - Can my paddy be checked by a digital machine?
+    - Is there a digital machine that checks the grain?
+    - Why is there no digital machine at my centre?
+    - The staff made a mistake in my test, what can I do?
+    - Hand sorting is not correct, can a digital machine do it?
+    - I want my paddy checked again because the result is not fair.
+- id: trust
+  title: Why you can trust this assistant
+  status: app
+  added_after_training: true
+  answer: The testing answers come from a trained paddy quality assistant and were checked with co-workers. The limits are from the Government of India specification, and I show the source under my answers. When I am not sure, I send you to the officer. I am still a computer program and can make mistakes, so the official result comes only from your procurement centre.
+  questions:
+    - Why should I trust you?
+    - Why should a farmer trust you?
+    - Can I trust this app?
+    - How do I know your answer is right?
+    - Are you always correct?
+    - Is this an official result?
+    - Can you make mistakes?
+    - Where do you get your information from?
 - id: sampling
   title: How the sample is taken
   status: experience

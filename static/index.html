@@ -116,7 +116,7 @@ function add(text, who, sources = []) {
   // numbered steps go on their own lines
   const box = el("div", who === "bot" ? text.replace(/ (?=[2-9]\. [A-Z])/g, "\n") : text, "msg " + who);
   for (const s of sources)
-    box.append(el("span", "Source: " + s.title + (s.status === "official" ? ", official specification" : ", a quality analyst's testing practice"), "src"));
+    box.append(el("span", "Source: " + s.title + ({official: ", official specification", experience: ", a quality analyst's testing practice"}[s.status] || ""), "src"));
   $("log").append(box);
   box.scrollIntoView({block: "nearest"});
   return box;

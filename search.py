@@ -20,6 +20,7 @@ SPARSE = "Qdrant/bm25"
 RERANKER = "Xenova/ms-marco-MiniLM-L-6-v2"
 NAME = "paddy_facts"
 MIN_SIMILARITY = 0.65  # below this we say "I don't have that"; see eval_agent.py
+SAME_QUESTION = 0.94  # almost word for word; lower values often matched the wrong fact
 POOL = 20  # entries fetched before keeping each fact once
 
 
@@ -39,7 +40,7 @@ class Search:
         words = list(self.sparse.embed(texts))
         self.known = np.array(vectors)
         other = load_out_of_scope()
-        self.outside = np.array(list(self.dense.embed(other["train"] + other["everyday"])))
+        self.outside = np.array(list(self.dense.embed(other["train"] + other["everyday"] + other["selling"])))
         self.client.create_collection(
             NAME,
             vectors_config={"dense": models.VectorParams(size=len(vectors[0]), distance=models.Distance.COSINE)},
@@ -90,6 +91,13 @@ class Search:
         for point, score in ranked:
             best.setdefault(point.payload["fact"], score)
         return [(self.facts[i], score) for i, score in list(best.items())[:k]]
+
+    def nearest_question(self, question):
+        """Return (fact, similarity) for the stored question closest in meaning."""
+        n = len(self.facts)
+        scores = self.known[n:] @ np.array(next(iter(self.dense.query_embed(question))))
+        nearest = int(scores.argmax())
+        return self.facts[self.entries[n + nearest][1]], float(scores[nearest])
 
     def scope(self, question):
         """Return ("in", "out" or "unknown", similarity to testing, similarity to other topics)."""

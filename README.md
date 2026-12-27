@@ -17,13 +17,14 @@ message -> plan -> confirm the numbers -> check against the limits -> answer
 | Part | File | What it does |
 |---|---|---|
 | Limits | `checker.py`, `categories.py` | Exact decimal checks. No AI decides a result |
-| Facts | `data/facts.yaml` | 30 facts, each marked official or experience |
+| Facts | `data/facts.yaml` | 33 facts, each marked official, experience or app |
 | Search | `search.py` | Qdrant: meaning + exact words, joined with RRF |
 | Agent | `agent.py` | LangGraph: picks steps, remembers the sample, waits for a yes |
 | Writer | `writer.py` | Fine-tuned model. An answer with a number not in the sources is not shown |
 | Tracing | `tracing.py` | Records each step and its time. Shown under every answer |
 | Training | `train.py`, `notebooks/finetune.ipynb` | QLoRA on a free Colab T4 |
-| App | `app.py`, `static/index.html` | FastAPI chat and sample form. Saves nothing to disk |
+| App | `app.py`, `static/index.html` | FastAPI chat and sample form |
+| Monitoring | `monitor.py`, `static/admin.html` | Admin page: outcomes, topics, gaps and speed. Never saves what people type |
 | Hosting | `space/` | Runs the same app on a free Hugging Face Space |
 
 ## Run it
@@ -42,6 +43,9 @@ PADDY_MODEL=models/paddy-qlora .venv/bin/uvicorn app:app --port 8020
 ```
 
 The adapter is not in git. Make it with the notebook below.
+
+The admin page is at `/admin`. It is off unless `ADMIN_PASSWORD` is set. On free
+hosting its counts reset when the app restarts.
 
 Optional settings: `PADDY_MODEL` (folder of the trained adapter; also needs
 `torch transformers peft`) and `GROQ_API_KEY` (an LLM chooses the tools instead
@@ -65,7 +69,7 @@ They were written for this project, not collected from farmers yet.
 
 | | Right | Wrong | Sent to officer | Other topics refused |
 |---|---|---|---|---|
-| Search + rules, no fine-tuned model | 40 of 50 | 9 | 1 | 8 of 10 |
+| Search + rules, no fine-tuned model | 39 of 50 | 10 | 1 | 10 of 10 |
 | **Whole app with the fine-tuned model** | **38 of 50** | **1** | **11** | **10 of 10** |
 | Trial model before training (Qwen2.5-0.5B-Instruct) | 5 of 50 | 39 | 6 | 3 of 10 |
 | Trial model after one pass of LoRA on a Mac | 36 of 50 | 7 | 7 | 9 of 10 |
@@ -75,11 +79,15 @@ They were written for this project, not collected from farmers yet.
 The live app also refused 30 of 30 everyday questions, such as "how to make pizza".
 The topic check alone stops 27 of those 30; the fine-tuned model catches the rest.
 
+Facts added after training are not given to the model. They are shown word for
+word, and only when both searches agree on them. Some search wording was adjusted
+after reading mistakes on these questions, so new farmers' questions are the real test.
+
 The first two rows test the whole app. The others test the model alone, with
 the sources already found. The automatic score is strict about wording, so it
 undercounts the untrained models.
 
-Without the model the app gets a few more right (40), but it gives 9 wrong
+Without the model the app gets one more right (39), but it gives 10 wrong
 answers instead of 1. When the fine-tuned model is not sure, it sends the farmer
 to the officer. For a farmer, that is safer than a wrong limit.
 

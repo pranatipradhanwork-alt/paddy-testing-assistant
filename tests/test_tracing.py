@@ -2,6 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import writer
 from agent import Assistant
+from facts import load_facts
 from tracing import step, trace
 
 
@@ -10,10 +11,17 @@ def names(answer):
 
 
 def test_a_question_shows_its_steps():
-    answer = Assistant().chat("a", "What is the highest moisture allowed in paddy?")
+    answer = Assistant().chat("a", "tell me how much moisture my paddy can have")
     assert names(answer) == ["Plan", "Topic check", "Search", "Write the answer"]
     assert "Moisture limit" in answer["steps"][2]["detail"]
     assert all(s["ms"] >= 0 for s in answer["steps"])
+
+
+def test_a_known_question_skips_the_model(monkeypatch):
+    monkeypatch.setenv("PADDY_MODEL", "x")
+    monkeypatch.setattr(writer, "generate", lambda *_: 1 / 0)  # must not be called
+    answer = Assistant().chat("a", "What is the highest moisture allowed in paddy?")
+    assert names(answer)[-1] == "Use the stored answer" and "17%" in answer["reply"]
 
 
 def test_readings_pause_then_check():
@@ -29,8 +37,9 @@ def test_a_refusal_stops_after_the_topic_check():
 def test_a_rejected_number_is_visible(monkeypatch):
     monkeypatch.setenv("PADDY_MODEL", "x")
     monkeypatch.setattr(writer, "generate", lambda *_: "Up to 19% is fine.")
-    answer = Assistant().chat("a", "What is the highest moisture allowed in paddy?")
-    assert "17%" in answer["reply"] and answer["steps"][-1]["step"] == "Number check"
+    answer = Assistant().chat("a", "tell me how much moisture my paddy can have")
+    assert "19%" not in answer["reply"] and answer["reply"] in {f["answer"] for f in load_facts()}
+    assert answer["steps"][-1]["step"] == "Number check"
     assert "not in the facts" in answer["steps"][-1]["detail"]
 
 

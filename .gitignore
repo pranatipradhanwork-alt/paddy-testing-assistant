@@ -8,3 +8,4 @@ models/
 data/farmer_questions.md
 reports/*.log
 *.zip
+data/usage.db*

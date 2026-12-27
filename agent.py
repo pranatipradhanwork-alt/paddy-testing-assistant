@@ -18,7 +18,7 @@ from langgraph.types import Command, interrupt
 from checker import LIMITS, check_paddy
 from facts import NO_ANSWER, OUT_OF_SCOPE
 from readings import describe, explain, read_message
-from search import get_search
+from search import SAME_QUESTION, get_search
 from tracing import step, trace
 from writer import source_of, write_answer
 
@@ -149,7 +149,17 @@ def search_facts(state):
     with step("Search") as s:
         facts = [fact for fact, _ in search.search(question)]
         s["detail"] = "Best facts: " + "; ".join(f["title"] for f in facts)
-    answer, _ = write_answer(question, facts)
+    # Skip the model for a question we already have. It also never saw the facts added after
+    # training, so those are shown as written when both searches agree on the same fact.
+    nearest, similarity = search.nearest_question(question)
+    ready = similarity >= SAME_QUESTION or (nearest["id"] == facts[0]["id"] and nearest.get("added_after_training"))
+    if ready:
+        with step("Use the stored answer", f"{nearest['title']}, word for word"):
+            answer, facts = nearest["answer"], [nearest]
+    else:
+        # Facts the model was not trained on confuse it, so it only gets the ones it knows.
+        facts = [f for f, _ in search.search(question, k=6) if not f.get("added_after_training")][:3]
+        answer, _ = write_answer(question, facts)
     source = source_of(answer, facts)
     sources = [] if answer in (NO_ANSWER, OUT_OF_SCOPE) else [
         {"title": source["title"], "status": source["status"]}]
