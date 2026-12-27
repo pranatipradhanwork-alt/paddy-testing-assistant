@@ -31,6 +31,11 @@ label small{color:var(--muted);display:block}
 .FAQ{background:var(--soft)}.non-FAQ,.error{background:var(--badsoft);color:var(--bad)}.incomplete{background:var(--warnsoft);color:var(--warn)}
 @media(max-width:760px){main{grid-template-columns:1fr}#log{height:46vh}}
 footer{max-width:1040px;margin:auto;padding:0 16px 24px;font-size:14px;color:var(--muted)}footer a{color:inherit}
+details{margin-top:8px;font-size:14px;white-space:normal}
+summary{cursor:pointer;color:var(--accent);font-weight:600;padding:4px 0}
+summary:focus-visible{outline:3px solid #8fc3a7;outline-offset:1px;border-radius:4px}
+details ol{margin:6px 0 0;padding-left:20px}details li{margin-bottom:6px}
+.ms,details li div{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -70,6 +75,20 @@ function add(text, who, sources = []) {
   box.scrollIntoView({block: "nearest"});
   return box;
 }
+function showSteps(box, steps) {
+  const details = document.createElement("details"), summary = document.createElement("summary"), list = document.createElement("ol");
+  const time = ms => ms < 1 ? "under 1 ms" : ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s";
+  summary.textContent = `See the ${steps.length} steps (${time(steps.reduce((t, s) => t + s.ms, 0))})`;
+  for (const s of steps) {
+    const item = document.createElement("li"), name = document.createElement("b"), ms = document.createElement("span");
+    name.textContent = s.step; ms.textContent = " " + time(s.ms); ms.className = "ms";
+    const detail = document.createElement("div"); detail.textContent = s.detail;
+    item.append(name, ms, detail); list.append(item);
+  }
+  details.append(summary, list);
+  details.ontoggle = () => details.open && details.scrollIntoView({block: "nearest"});
+  box.append(details);
+}
 function chips(list) {
   $("chips").replaceChildren(...list.map(text => {
     const b = document.createElement("button");
@@ -95,7 +114,7 @@ async function send(text) {
     const a = await post("/chat", {message: text, thread, grade: $("grade").value});
     thread = a.thread;
     wait.remove();
-    add(a.reply, "bot", a.sources);
+    showSteps(add(a.reply, "bot", a.sources), a.steps);
     chips(a.waiting ? ["Yes", "No"] : START);
   } catch (e) { wait.remove(); add(e instanceof TypeError ? "No connection. Please try again." : e.message, "bot"); }
   busy = false;

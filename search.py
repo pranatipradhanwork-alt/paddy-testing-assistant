@@ -91,13 +91,13 @@ class Search:
         return [(self.facts[i], score) for i, score in list(best.items())[:k]]
 
     def scope(self, question):
-        """Return "in", "out" (not about testing) or "unknown" (nothing similar)."""
+        """Return ("in", "out" or "unknown", similarity to testing, similarity to other topics)."""
         vector = np.array(next(iter(self.dense.query_embed(question))))
         known = float((self.known @ vector).max())
         outside = float((self.outside @ vector).max())
         if outside > known:
-            return "out"
-        return "in" if known >= MIN_SIMILARITY else "unknown"
+            return "out", known, outside
+        return "in" if known >= MIN_SIMILARITY else "unknown", known, outside
 
 
 @lru_cache(maxsize=1)

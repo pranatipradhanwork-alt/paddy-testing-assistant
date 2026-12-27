@@ -21,6 +21,7 @@ message -> plan -> confirm the numbers -> check against the limits -> answer
 | Search | `search.py` | Qdrant: meaning + exact words, joined with RRF |
 | Agent | `agent.py` | LangGraph: picks steps, remembers the sample, waits for a yes |
 | Writer | `writer.py` | Fine-tuned model. An answer with a number not in the sources is not shown |
+| Tracing | `tracing.py` | Records each step and its time. Shown under every answer |
 | Training | `train.py`, `notebooks/finetune.ipynb` | QLoRA on a free Colab T4 |
 | App | `app.py`, `static/index.html` | FastAPI chat and sample form. Saves nothing to disk |
 | Hosting | `space/` | Runs the same app on a free Hugging Face Space |

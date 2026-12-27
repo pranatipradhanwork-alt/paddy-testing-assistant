@@ -9,6 +9,7 @@ import threading
 from functools import lru_cache
 
 from facts import NO_ANSWER, OUT_OF_SCOPE, build_messages
+from tracing import step
 
 
 ONE_AT_A_TIME = threading.Lock()
@@ -65,7 +66,16 @@ def write_answer(question, facts):
     """Return (answer, who wrote it)."""
     path = os.getenv("PADDY_MODEL")
     if path:
-        answer = generate(question, facts, path)
-        if is_safe(answer, facts):
+        with step("Write the answer", "Our fine-tuned Qwen2.5-1.5B"):
+            answer = generate(question, facts, path)
+        with step("Number check") as s:
+            safe = is_safe(answer, facts)
+            s["detail"] = ("The model was not sure, so it sends the person to the officer" if answer in (NO_ANSWER, OUT_OF_SCOPE)
+                           else "Every number is in the facts found" if safe
+                           else "A number was not in the facts, so the fact itself is shown")
+        if safe:
             return answer, "fine-tuned model"
+    else:
+        with step("Write the answer", "The best fact, word for word"):
+            pass
     return facts[0]["answer"], "source text"
