@@ -30,6 +30,7 @@ label small{color:var(--muted);display:block}
 #result{margin-top:12px;padding:12px;border-radius:8px;white-space:pre-wrap;display:none}
 .FAQ{background:var(--soft)}.non-FAQ,.error{background:var(--badsoft);color:var(--bad)}.incomplete{background:var(--warnsoft);color:var(--warn)}
 @media(max-width:760px){main{grid-template-columns:1fr}#log{height:46vh}}
+footer{max-width:1040px;margin:auto;padding:0 16px 24px;font-size:14px;color:var(--muted)}footer a{color:inherit}
 </style>
 </head>
 <body>
@@ -51,6 +52,7 @@ label small{color:var(--muted);display:block}
 <div id="result" role="status"></div>
 </section>
 </main>
+<footer>A demo for learning, not an official result. Please do not type names or phone numbers. <a href="https://github.com/pranatipradhanwork-alt/paddy-testing-assistant">Code and test scores</a></footer>
 <script>
 const $ = id => document.getElementById(id);
 let thread = null;
@@ -66,6 +68,7 @@ function add(text, who, sources = []) {
   }
   $("log").append(box);
   box.scrollIntoView({block: "nearest"});
+  return box;
 }
 function chips(list) {
   $("chips").replaceChildren(...list.map(text => {
@@ -87,15 +90,17 @@ async function send(text) {
   if (busy) return;
   busy = true;
   add(text, "me");
+  const wait = add("Writing the answer…", "bot");
   try {
     const a = await post("/chat", {message: text, thread, grade: $("grade").value});
     thread = a.thread;
+    wait.remove();
     add(a.reply, "bot", a.sources);
     chips(a.waiting ? ["Yes", "No"] : START);
-  } catch (e) { add(e instanceof TypeError ? "No connection. Please try again." : e.message, "bot"); }
+  } catch (e) { wait.remove(); add(e instanceof TypeError ? "No connection. Please try again." : e.message, "bot"); }
   busy = false;
 }
-$("chat").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); if (t) { $("q").value = ""; send(t); } };
+$("chat").onsubmit = e => { e.preventDefault(); const t = $("q").value.trim(); if (t && !busy) { $("q").value = ""; send(t); } };
 $("grade").onchange = () => { const f = $("f-admixture"); f.closest("label").style.display = $("grade").value === "Common" ? "none" : ""; };
 $("check").onsubmit = async e => {
   e.preventDefault();

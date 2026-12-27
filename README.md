@@ -4,6 +4,9 @@ Explains to farmers how their paddy is tested, and checks a sample against the
 Government of India limits for KMS 2026-27. It covers testing only: no prices,
 deductions or buying decisions.
 
+**Live demo:** https://pranatipradhan123-paddy-testing-assistant.hf.space
+(free hosting: it may take a few minutes to wake up after two quiet days)
+
 ## How it works
 
 ```
@@ -20,6 +23,7 @@ message -> plan -> confirm the numbers -> check against the limits -> answer
 | Writer | `writer.py` | Fine-tuned model. An answer with a number not in the sources is not shown |
 | Training | `train.py`, `notebooks/finetune.ipynb` | QLoRA on a free Colab T4 |
 | App | `app.py`, `static/index.html` | FastAPI chat and sample form. Saves nothing to disk |
+| Hosting | `space/` | Runs the same app on a free Hugging Face Space |
 
 ## Run it
 
@@ -74,6 +78,9 @@ undercounts the untrained models.
 Without the model the app gets a few more right (41), but it gives 8 wrong
 answers instead of 1. When the fine-tuned model is not sure, it sends the farmer
 to the officer. For a farmer, that is safer than a wrong limit.
+
+The live demo was tested with the same 60 questions and gave the same scores.
+Half of its answers came within 3.1 seconds; the slowest took 4.8, on a CPU.
 
 On facts that were kept out of training, the main model went from 1 to 12 right
 out of 12. Training took 7 minutes. Validation loss was lowest after epoch 2

@@ -5,9 +5,13 @@ answer. Without it, the best fact is returned word for word.
 """
 import os
 import re
+import threading
 from functools import lru_cache
 
 from facts import NO_ANSWER, OUT_OF_SCOPE, build_messages
+
+
+ONE_AT_A_TIME = threading.Lock()
 
 
 def numbers(text):
@@ -30,16 +34,25 @@ def source_of(answer, facts):
 @lru_cache(maxsize=1)
 def load_model(path):
     import torch
-    from peft import AutoPeftModelForCausalLM
-    from transformers import AutoTokenizer
+    from peft import PeftConfig, PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    device = os.getenv("PADDY_DEVICE") or (
+        "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     dtype = torch.float32 if device == "cpu" else torch.float16
-    model = AutoPeftModelForCausalLM.from_pretrained(path, dtype=dtype).to(device).eval()
+    base = PeftConfig.from_pretrained(path).base_model_name_or_path
+    model = AutoModelForCausalLM.from_pretrained(base, dtype=dtype).to(device)
+    model = PeftModel.from_pretrained(model, path, torch_device=device)
+    model = model.merge_and_unload().eval()  # one set of weights is faster than base + adapter
     return model, AutoTokenizer.from_pretrained(path)
 
 
 def generate(question, facts, path):
+    with ONE_AT_A_TIME:  # two answers at once would slow each other down
+        return _generate(question, facts, path)
+
+
+def _generate(question, facts, path):
     model, tokenizer = load_model(path)
     inputs = tokenizer.apply_chat_template(
         build_messages(question, facts), add_generation_prompt=True, return_tensors="pt", return_dict=True
