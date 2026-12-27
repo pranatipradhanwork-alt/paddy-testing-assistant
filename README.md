@@ -65,18 +65,21 @@ They were written for this project, not collected from farmers yet.
 
 | | Right | Wrong | Sent to officer | Other topics refused |
 |---|---|---|---|---|
-| Search + rules, no fine-tuned model | 41 of 50 | 8 | 1 | 7 of 10 |
-| **Whole app with the fine-tuned model** | **37 of 50** | **1** | **12** | **10 of 10** |
+| Search + rules, no fine-tuned model | 40 of 50 | 9 | 1 | 8 of 10 |
+| **Whole app with the fine-tuned model** | **38 of 50** | **1** | **11** | **10 of 10** |
 | Trial model before training (Qwen2.5-0.5B-Instruct) | 5 of 50 | 39 | 6 | 3 of 10 |
 | Trial model after one pass of LoRA on a Mac | 36 of 50 | 7 | 7 | 9 of 10 |
 | Main model before training (Qwen2.5-1.5B-Instruct) | 0 of 50 | 13 | 37 | 10 of 10 |
 | Main model after QLoRA, 3 epochs on a T4 | 38 of 50 | 1 | 11 | 10 of 10 |
 
+The live app also refused 30 of 30 everyday questions, such as "how to make pizza".
+The topic check alone stops 27 of those 30; the fine-tuned model catches the rest.
+
 The first two rows test the whole app. The others test the model alone, with
 the sources already found. The automatic score is strict about wording, so it
 undercounts the untrained models.
 
-Without the model the app gets a few more right (41), but it gives 8 wrong
+Without the model the app gets a few more right (40), but it gives 9 wrong
 answers instead of 1. When the fine-tuned model is not sure, it sends the farmer
 to the officer. For a farmer, that is safer than a wrong limit.
 
