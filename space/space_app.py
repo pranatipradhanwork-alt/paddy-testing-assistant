@@ -11,6 +11,7 @@ os.environ.setdefault("PADDY_DEVICE", "cpu")
 import spaces  # must come before torch
 from gradio import Server
 
+import history
 import writer
 from agent import Assistant
 from app import app
@@ -25,6 +26,10 @@ def _unused():
 get_search()
 app.state.assistant = Assistant()
 writer.load_model(os.environ["PADDY_MODEL"])
+
+if os.getenv("SPACE_ID"):  # the private dataset has the same name as the Space, plus -usage
+    os.environ.setdefault("HISTORY_REPO", os.environ["SPACE_ID"] + "-usage")
+history.start()
 
 server = Server(title="Paddy testing assistant", docs_url=None, redoc_url=None)
 server.include_router(app.router)

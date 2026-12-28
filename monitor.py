@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import sqlite3
+import uuid
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,7 +16,7 @@ from statistics import mean, median
 from facts import NO_ANSWER, OUT_OF_SCOPE
 
 INDIA = timezone(timedelta(hours=5, minutes=30))
-TABLE = """CREATE TABLE IF NOT EXISTS events (
+TABLE = """CREATE TABLE IF NOT EXISTS NAME (
     at TEXT NOT NULL,       -- time in India
     kind TEXT NOT NULL,     -- question or sample
     outcome TEXT NOT NULL,  -- answered, officer, refused / FAQ, non-FAQ, incomplete
@@ -28,7 +29,8 @@ log = logging.getLogger("paddy")
 
 def _connect():
     db = sqlite3.connect(os.getenv("PADDY_DB", Path(__file__).parent / "data" / "usage.db"), timeout=5)
-    db.execute(TABLE)
+    db.execute(TABLE.replace("NAME", "events"))  # this run
+    db.execute(TABLE.replace("NAME", "past"))  # earlier runs, see history.py
     return db
 
 
@@ -61,6 +63,25 @@ def record_sample(status):
     _save("sample", status)
 
 
+def run_name():
+    """One name for as long as the usage file lives, so its rows are never counted twice."""
+    with closing(_connect()) as db, db:
+        db.execute("CREATE TABLE IF NOT EXISTS run (id INTEGER PRIMARY KEY CHECK (id = 1), name TEXT NOT NULL)")
+        db.execute("INSERT OR IGNORE INTO run VALUES (1, ?)", (f"{datetime.now(INDIA):%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}",))
+        return db.execute("SELECT name FROM run").fetchone()[0]
+
+
+def own_rows():
+    with closing(_connect()) as db:
+        return db.execute("SELECT * FROM events ORDER BY rowid").fetchall()
+
+
+def set_past(rows):
+    with closing(_connect()) as db, db:
+        db.execute("DELETE FROM past")
+        db.executemany("INSERT INTO past VALUES (?, ?, ?, ?, ?, ?)", rows)
+
+
 def _count(values):
     counts = {}
     for value in values:
@@ -77,7 +98,7 @@ def summary(days=7):
     today = datetime.now(INDIA).date()
     dates = [(today - timedelta(days=i)).isoformat() for i in reversed(range(days))]
     with closing(_connect()) as db:
-        rows = db.execute("SELECT at, kind, outcome, topic, steps, blocked FROM events WHERE at >= ? ORDER BY at", (dates[0],)).fetchall()
+        rows = db.execute("SELECT * FROM (SELECT * FROM past UNION ALL SELECT * FROM events) WHERE at >= ? ORDER BY at", (dates[0],)).fetchall()
     questions = [(at[:10], outcome, topic, json.loads(steps), blocked) for at, kind, outcome, topic, steps, blocked in rows if kind == "question"]
     totals = sorted(sum(q[3].values()) for q in questions)
     times = {}

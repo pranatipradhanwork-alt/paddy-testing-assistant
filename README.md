@@ -25,6 +25,7 @@ message -> plan -> confirm the numbers -> check against the limits -> answer
 | Training | `train.py`, `notebooks/finetune.ipynb` | QLoRA on a free Colab T4 |
 | App | `app.py`, `static/index.html` | FastAPI chat and sample form |
 | Monitoring | `monitor.py`, `static/admin.html` | Admin page: outcomes, topics, gaps and speed. Never saves what people type |
+| History | `history.py` | Keeps the counts in a private Hugging Face dataset, so a restart does not lose them |
 | Hosting | `space/` | Runs the same app on a free Hugging Face Space |
 
 ## Run it
@@ -44,8 +45,10 @@ PADDY_MODEL=models/paddy-qlora .venv/bin/uvicorn app:app --port 8020
 
 The adapter is not in git. Make it with the notebook below.
 
-The admin page is at `/admin`. It is off unless `ADMIN_PASSWORD` is set. On free
-hosting its counts reset when the app restarts.
+The admin page is at `/admin`. It is off unless `ADMIN_PASSWORD` is set. Free
+hosting loses its disk at every restart, so the live app saves the counts to a
+private dataset every 2 minutes. This needs `HISTORY_TOKEN` (write access to that
+one dataset) and `HISTORY_REPO` (set automatically on a Space).
 
 Optional settings: `PADDY_MODEL` (folder of the trained adapter; also needs
 `torch transformers peft`) and `GROQ_API_KEY` (an LLM chooses the tools instead

@@ -17,6 +17,7 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+import history
 import monitor
 from agent import Assistant
 from categories import CATEGORIES
@@ -108,4 +109,4 @@ def admin_data(days: int = Query(7, ge=1, le=90), x_admin_password: str = Header
     if not secrets.compare_digest(unquote(x_admin_password).encode(), password.encode()):
         WRONG_TRIES.append(now)
         raise HTTPException(401, "Wrong password.")
-    return monitor.summary(days)
+    return monitor.summary(days) | {"history": history.STATE}

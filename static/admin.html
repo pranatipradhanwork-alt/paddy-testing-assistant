@@ -62,7 +62,7 @@ footer{max-width:1120px;margin:auto;padding:0 24px 32px;font-size:14px;color:var
 <section><h2>Samples checked</h2><p class="sub">Results from the form and the chat</p><div id="samples"></div></section>
 <section><h2>Time for each step</h2><p class="sub">Average for one question</p><div id="steps"></div></section>
 </main>
-<footer>Only counts, topics and times are saved. What people type is never saved.</footer>
+<footer>Only counts, topics and times are saved. What people type is never saved. <span id="history"></span></footer>
 <div id="tip" hidden></div>
 <script>
 const $ = id => document.getElementById(id);
@@ -125,6 +125,11 @@ function draw(d) {
   bars("topics", d.topics); bars("gaps", d.gaps, String, "gap");
   bars("samples", [["FAQ", d.samples.FAQ], ["Non-FAQ", d.samples["non-FAQ"]], ["Incomplete", d.samples.incomplete]]);
   bars("steps", d.steps, time);
+  const h = d.history;
+  $("history").textContent = !h.on ? "History is off: these counts can be lost when the app restarts."
+    : h.failed ? "History problem: the counts could not be saved or loaded. Check HISTORY_TOKEN. Trying again every 2 minutes."
+    : !h.loaded ? "Loading earlier counts."
+    : "History is on. " + (h.saved ? "Last saved " + new Date(h.saved).toLocaleString("en-IN", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"}) + "." : "Nothing new to save yet.");
   $("updated").textContent = "Updated " + new Date().toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"});
 }
 async function load() {
